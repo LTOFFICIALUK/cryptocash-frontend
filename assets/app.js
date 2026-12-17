@@ -118,13 +118,9 @@
 
   function cardFace(c) {
     const pending = c.activation_pending;
-    return `
-      <span class="wm">cryptocash<b>.</b></span>
-      <div class="chip"></div>
-      <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg>
-      <span class="num">${pending ? 'Switching on' : '&bull;&bull;&bull;&bull; ' + esc(c.last4 || '')}</span>
-      <span class="tag">${c.frozen ? 'frozen' : 'debit'}</span>
-      <div class="sheen"></div>`;
+    const num = pending ? 'Switching on' : '••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;' + esc(c.last4 || '••••');
+    const exp = !pending && c.expiry ? esc(c.expiry) : '••/••';
+    return `<div class="cf-tex"></div><div class="cf-top"><span class="wm">cryptocash</span><img class="mk" src="/assets/mark.svg" alt=""></div><div class="cf-mid"><svg class="cf-chip" viewBox="0 0 50 38" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EAC8"/><stop offset=".45" stop-color="#C9B57E"/><stop offset=".7" stop-color="#E8D9A8"/><stop offset="1" stop-color="#B59F63"/></linearGradient></defs><rect x=".5" y=".5" width="49" height="37" rx="7" fill="url(#cfg)" stroke="rgba(0,0,0,.25)"/><g fill="none" stroke="rgba(60,45,10,.45)" stroke-width="1"><path d="M17 .5v11M33 .5v11M17 37.5v-11M33 37.5v-11M.5 13h12M.5 25h12M49.5 13h-12M49.5 25h-12"/><rect x="12.5" y="11.5" width="25" height="15" rx="3"/></g></svg><svg class="cf-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg></div><div class="cf-num">${num}</div><div class="cf-bot"><div><small>Valid thru</small><b>${exp}</b></div><span class="tag">${c.frozen ? 'frozen' : 'debit'}</span></div>`;
   }
 
   async function openCard(id) {

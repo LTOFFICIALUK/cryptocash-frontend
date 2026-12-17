@@ -229,3 +229,33 @@ label.lab{display:block;font-size:13px;color:var(--faint);margin:22px 0 8px}
 .dempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px 12px;color:var(--muted);font-size:14px;text-align:center}
 .dempty i{font-size:26px;color:var(--soft)}
 #v-dash .acta{margin-top:26px}
+
+/* sharp Obsidian card + centred app layout */
+main:has(.appv){display:flex;flex-direction:column}
+.appv{flex:1;min-height:calc(100vh - 230px);justify-content:center;padding-top:40px;padding-bottom:72px}
+.ascene{perspective:none}
+.acard{display:flex;flex-direction:column;justify-content:space-between;width:min(400px,86vw);padding:22px 26px;border-radius:20px;overflow:hidden;margin:0 auto;
+  transform:none!important;transform-style:flat;will-change:auto;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left;
+  background:radial-gradient(120% 140% at 0% 0%,#2A2D35 0%,#0C0D10 58%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06),0 34px 60px -28px rgba(12,13,16,.6),0 2px 6px rgba(12,13,16,.16)}
+.acard>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none!important}
+.acard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.cf-tex{position:absolute!important;inset:0!important;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cf-top{display:flex;justify-content:space-between;align-items:center}
+.acard .wm{font-size:19px;font-weight:600;letter-spacing:-.03em;color:#fff}
+.acard .mk{position:relative;width:44px;height:auto;right:auto;top:auto}
+.cf-mid{display:flex;align-items:center;gap:12px}
+.cf-chip{width:50px;height:38px}
+.cf-nfc{width:22px;height:22px;color:#fff;opacity:.75}
+.cf-num{font-family:var(--mono);font-weight:500;font-size:clamp(15px,2.2vw,20px);letter-spacing:.06em;color:#fff;white-space:nowrap}
+.cf-bot{display:flex;align-items:flex-end;justify-content:space-between}
+.cf-bot small{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px}
+.cf-bot b{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.08em;color:#fff}
+.acard .tag{font-size:13px;font-weight:500;color:rgba(255,255,255,.55)}
+.acard.frozen{filter:grayscale(.6) brightness(.85)}
+.acard.ghostc{background:repeating-linear-gradient(135deg,rgba(12,13,16,.035) 0 10px,transparent 10px 20px),#fff;box-shadow:inset 0 0 0 1.5px rgba(12,13,16,.14)}
+.acard.ghostc::after,.acard.ghostc .cf-tex{display:none}
+.acard.ghostc .wm,.acard.ghostc .cf-num,.acard.ghostc .cf-bot b{color:var(--ink)}
+.acard.ghostc .cf-num{font-family:var(--font);font-size:15px;letter-spacing:0;color:var(--muted)}
+.acard.ghostc .cf-nfc{color:var(--ink);opacity:.35}.acard.ghostc .cf-chip{opacity:.5}
+.acard.ghostc .cf-bot small,.acard.ghostc .tag{color:var(--soft)}
+#v-signin .sub{max-width:460px}
