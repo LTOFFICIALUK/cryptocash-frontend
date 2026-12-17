@@ -541,7 +541,6 @@
   $('freeze').addEventListener('click', toggleFreeze);
   $('wallet-btn').addEventListener('click', addToWallet);
   $('codes-refresh').addEventListener('click', loadCodes);
-  $('tx-refresh').addEventListener('click', loadTx);
   $('p-token').addEventListener('click', e => { e.stopPropagation(); $('p-tokdd').classList.toggle('open'); });
   document.querySelectorAll('#p-tokdd .dd-list button[data-mint]').forEach(b => b.addEventListener('click', () => tokenPick(b.dataset.mint, b.dataset.sym, b.querySelector('img').src)));
   $('p-mint-go').addEventListener('click', () => {
