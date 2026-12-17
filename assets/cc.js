@@ -31,8 +31,9 @@ addEventListener('pointermove', e => {
 
 /* FAQ */
 const FAQ = [
-  ['Getting started', 'What do I need to get a card?', 'A Phantom wallet, something on Solana to top up with, and your mobile number.'],
-  ['Getting started', 'Do I need ID or a bank account?', 'No. Your card is registered to your mobile number. There is no ID check and no bank account.'],
+  ['No KYC', 'Is there KYC?', 'No. There is no KYC. No ID upload, no selfie check and no bank account. Your card is registered to your mobile number and that is all we ask.'],
+  ['No KYC', 'Do I need ID or a bank account?', 'No. You need a Phantom wallet, something on Solana to top up with, and your mobile number.'],
+  ['No KYC', 'Will I be asked for ID later?', 'No. Getting, topping up and using your card never asks for documents.'],
   ['Getting started', 'Which wallet can I use?', 'Phantom. Sign in by signing a message. It is free and moves no money.'],
   ['Getting started', 'How fast is it?', 'Your card is ready in about a minute. It switches on a few minutes after its first top-up.'],
   ['Topping up', 'What can I top up with?', 'USDC directly, or SOL and any Solana token Jupiter can swap to USDC, tokenized stocks and gold included. Phantom shows you the swap before you sign.'],
@@ -50,7 +51,7 @@ const FAQ = [
 const plus = '<i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C0D10" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>';
 const item = f => `<details><summary>${esc(f[1])}${plus}</summary><p class="muted">${esc(f[2])}</p></details>`;
 const faqList = $('#faqList');
-if (faqList) faqList.innerHTML = [0, 1, 4, 6, 8].map(i => item(FAQ[i])).join('');
+if (faqList) faqList.innerHTML = [0, 2, 4, 6, 8].map(i => item(FAQ[i])).join('');
 
 const faqAll = $('#faqAll');
 if (faqAll) {
