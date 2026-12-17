@@ -445,3 +445,51 @@ body[data-v=b] .lv-b,body[data-v=c] .lv-c{display:block}
 .bar .node{flex:none}
 @media (max-width:760px){.bar .link{flex:none;width:1px;min-width:1px;height:46px}}
 .vsw{top:auto;bottom:66px}
+
+/* layout B: statement */
+.lay-b .hb{min-height:auto;padding-top:150px;padding-bottom:90px}
+.lay-b .hb h1{font-size:clamp(64px,11vw,168px);line-height:.9;margin:26px 0 8px}
+.lay-b .hb .jup{margin-top:0}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;margin-top:56px;border:1px solid var(--line);border-radius:16px;background:rgba(9,10,9,.82);overflow:hidden}
+.facts div{display:flex;align-items:center;gap:9px;padding:16px 24px;font-size:14px;color:var(--ink);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts i{color:var(--gold);font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:52px}
+.bx{background:rgba(9,10,9,.82);border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center}
+.bx .r-ic{margin:0 auto 16px}
+.bx b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.1}
+.bx small{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+.span2{grid-column:span 2}.span3{grid-column:span 3}
+.bx-card{grid-row:span 2;display:grid;place-items:center;padding:40px 20px}
+.scene-flat .card{width:min(420px,70vw)}
+.bx-fees{display:flex;justify-content:center;align-items:center;gap:clamp(20px,6vw,80px);flex-wrap:wrap}
+.bx-fees .v{font-family:var(--disp);font-size:clamp(36px,4vw,52px)}
+.bx-fees .k{font-size:13px;color:var(--faint);margin-top:4px}
+.bx-fees .more{font-size:14px;color:var(--gold);display:inline-flex;gap:6px;align-items:center}
+@media (max-width:760px){.bento{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.bx-card{grid-row:auto}.facts div{flex:1 1 50%;justify-content:center;border-bottom:1px solid var(--line)}}
+
+/* layout C: product */
+.lay-c .hc{min-height:auto;padding-top:150px;padding-bottom:70px}
+.lay-c .hc h1{font-size:clamp(46px,7vw,100px);margin-bottom:6px}
+.panel{width:min(440px,92vw);margin:52px auto 0;text-align:left;background:rgba(10,11,10,.92);border:1px solid var(--line2);border-radius:24px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.p-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-size:26px;margin-bottom:14px}
+.p-card{font-family:var(--font);font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:5px 10px}
+.p-card b{color:var(--gold);font-weight:inherit}
+.p-row{display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.p-l{font-size:13px;color:var(--muted)}
+.p-v{font-size:16px;font-weight:600}.p-v.big{font-family:var(--disp);font-weight:400;font-size:30px}
+.p-tok{display:inline-flex;align-items:center;gap:8px;font-weight:600}.p-tok img{width:22px;height:22px;border-radius:50%}.p-tok i{color:var(--faint)}
+.p-route{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--muted);padding:14px 0 4px}.p-route img{width:18px;height:18px;border-radius:50%}
+.p-row.tot{background:rgba(var(--gold-rgb),.06);border-color:rgba(var(--gold-rgb),.25)}
+.btn.wide{width:100%;justify-content:center;margin-top:14px}
+.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.line:before{content:"";position:absolute;left:12.5%;right:12.5%;top:24px;height:1px;background:var(--line2)}
+.st{position:relative;padding:0 14px;text-align:center}
+.st .r-ic{margin:0 auto 18px;background:#0a0b0a}
+.st b{display:block;font-family:var(--disp);font-weight:400;font-size:24px}
+.st small{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+.ftable{max-width:640px;margin:48px auto 0;border:1px solid var(--line);border-radius:18px;background:rgba(9,10,9,.82);overflow:hidden;text-align:left}
+.ftable div{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.ftable div:last-child{border-bottom:0}
+.ftable span{color:var(--muted)}.ftable b{font-weight:600;text-align:right}
+@media (max-width:760px){.line{grid-template-columns:1fr 1fr;row-gap:36px}.line:before{display:none}}
