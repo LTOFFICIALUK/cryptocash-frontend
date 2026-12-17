@@ -496,3 +496,6 @@ body[data-v=b] .lv-b,body[data-v=c] .lv-c{display:block}
 .p-v.p-amt{font-family:var(--disp);font-weight:400;font-size:30px}
 .card .wm{white-space:nowrap}
 .bx .card .wm b{display:inline;font-size:inherit;line-height:inherit}
+.bx.bx-card{background:transparent;border-color:transparent}
+.p-row{border:0;background:rgba(241,234,219,.035)}
+.p-row.tot{border:0}
