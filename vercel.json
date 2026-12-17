@@ -1,28 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "v",
-          "value": "b"
-        }
-      ],
-      "destination": "/b.html"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "v",
-          "value": "c"
-        }
-      ],
-      "destination": "/c.html"
-    }
-  ]
+  "trailingSlash": false
 }

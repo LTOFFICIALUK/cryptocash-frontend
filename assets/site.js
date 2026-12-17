@@ -73,6 +73,6 @@ window.CC = Object.assign({ ca: '', x: '' }, window.CC || {});
   const v = new URLSearchParams(location.search).get('v');
   if (!v || !/^[abc]$/.test(v)) return;
   const sw = document.createElement('div'); sw.className = 'vsw';
-  ['a', 'b', 'c'].forEach(k => { const a = document.createElement('a'); a.href = '/?v=' + k; a.textContent = k.toUpperCase(); if (k === v) a.className = 'on'; sw.append(a); });
+  ['a', 'b', 'c'].forEach(k => { const a = document.createElement('a'); a.href = k === 'a' ? '/?v=a' : '/' + k + '?v=' + k; a.textContent = k.toUpperCase(); if (k === v) a.className = 'on'; sw.append(a); });
   document.body.append(sw);
 })();
