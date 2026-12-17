@@ -67,3 +67,13 @@ window.CC = Object.assign({ ca: '', x: '' }, window.CC || {});
     else { xl.removeAttribute('href'); xl.querySelector('span').textContent = 'X account soon'; }
   }
 })();
+
+// layout review switcher: only when ?v= is in the link
+(() => {
+  const v = new URLSearchParams(location.search).get('v');
+  if (!v || !/^[abc]$/.test(v)) return;
+  document.body.dataset.v = v;
+  const sw = document.createElement('div'); sw.className = 'vsw';
+  ['a', 'b', 'c'].forEach(k => { const a = document.createElement('a'); a.href = '?v=' + k + '#tokens'; a.textContent = k.toUpperCase(); if (k === v) a.className = 'on'; sw.append(a); });
+  document.body.append(sw);
+})();
