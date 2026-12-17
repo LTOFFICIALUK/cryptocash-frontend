@@ -495,3 +495,4 @@ body[data-v=b] .lv-b,body[data-v=c] .lv-c{display:block}
 @media (max-width:760px){.line{grid-template-columns:1fr 1fr;row-gap:36px}.line:before{display:none}}
 .p-v.p-amt{font-family:var(--disp);font-weight:400;font-size:30px}
 .card .wm{white-space:nowrap}
+.bx .card .wm b{display:inline;font-size:inherit;line-height:inherit}
