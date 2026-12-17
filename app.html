@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your card | CryptoCash</title>
+<title>Dashboard | CryptoCash</title>
 <meta name="description" content="Get your CryptoCash card, top it up from Phantom and add it to Apple Pay or Google Pay.">
 <meta name="theme-color" content="#F3F3F1">
 <meta property="og:title" content="Your card | CryptoCash">
@@ -28,13 +28,11 @@
   <nav aria-label="Main">
     <a href="/" class="brand" aria-label="CryptoCash home"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</a>
     <a href="/how-it-works" class="link">How it works</a><a href="/fees" class="link">Fees</a><a href="/faq" class="link">FAQ</a><a href="/docs" class="link">Docs</a>
-    <button type="button" class="btn" id="connect"><i class="ti ti-ghost-2" aria-hidden="true"></i><span>Get started</span></button><button type="button" class="nb-out" id="signout" hidden aria-label="Sign out"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    <button type="button" class="btn navcta" id="connect"><span>Get started</span></button>
   </nav>
 </header>
-<main>
+<main id="pub">
   <section class="appv">
-    <div class="credit" id="credit" hidden></div>
-
     <div id="v-signin" hidden>
       <div class="ascene" style="margin:0 0 40px"><div class="acard"><div class="cf-tex"></div><div class="cf-top"><span class="wm">cryptocash</span><img class="mk" src="/assets/mark.svg" alt=""></div><div class="cf-mid"><svg class="cf-chip" viewBox="0 0 50 38" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EAC8"/><stop offset=".45" stop-color="#C9B57E"/><stop offset=".7" stop-color="#E8D9A8"/><stop offset="1" stop-color="#B59F63"/></linearGradient></defs><rect x=".5" y=".5" width="49" height="37" rx="7" fill="url(#cfg)" stroke="rgba(0,0,0,.25)"/><g fill="none" stroke="rgba(60,45,10,.45)" stroke-width="1"><path d="M17 .5v11M33 .5v11M17 37.5v-11M33 37.5v-11M.5 13h12M.5 25h12M49.5 13h-12M49.5 25h-12"/><rect x="12.5" y="11.5" width="25" height="15" rx="3"/></g></svg><svg class="cf-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg></div><div class="cf-num">••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••</div><div class="cf-bot"><div><small>Valid thru</small><b>••/••</b></div><span class="tag">debit</span></div></div></div>
       <h1>Sign up or log in<span class="dot">.</span></h1>
@@ -63,43 +61,167 @@
       </div>
     </div>
 
+  </section>
+</main>
 
-    <div id="v-dash" hidden>
-      <h1>Welcome in<span class="dot">.</span></h1>
-      <p class="sub">This is your dashboard. Your card, balance, codes and payments all live here. Get your card to switch it on. No KYC.</p>
-      <div class="ascene" style="margin:34px 0 26px"><div class="acard ghostc"><div class="cf-tex"></div><div class="cf-top"><span class="wm">cryptocash</span><img class="mk" src="/assets/mark.svg" alt=""></div><div class="cf-mid"><svg class="cf-chip" viewBox="0 0 50 38" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EAC8"/><stop offset=".45" stop-color="#C9B57E"/><stop offset=".7" stop-color="#E8D9A8"/><stop offset="1" stop-color="#B59F63"/></linearGradient></defs><rect x=".5" y=".5" width="49" height="37" rx="7" fill="url(#cfg)" stroke="rgba(0,0,0,.25)"/><g fill="none" stroke="rgba(60,45,10,.45)" stroke-width="1"><path d="M17 .5v11M33 .5v11M17 37.5v-11M33 37.5v-11M.5 13h12M.5 25h12M49.5 13h-12M49.5 25h-12"/><rect x="12.5" y="11.5" width="25" height="15" rx="3"/></g></svg><svg class="cf-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg></div><div class="cf-num">Your card appears here</div><div class="cf-bot"><div><small>Valid thru</small><b>••/••</b></div><span class="tag">debit</span></div></div></div>
-      <div class="balbig"><span>$0.00</span><small>Balance</small></div>
-      <div class="acta"><button class="btn" id="d-get" type="button"><i class="ti ti-credit-card" aria-hidden="true"></i> Get your card</button></div>
-      <p class="note" id="d-fee">You see the full total before you pay.</p>
-      <div class="actions">
-        <button class="act dlock" type="button"><i class="ti ti-eye" aria-hidden="true"></i>Show card details</button>
-        <button class="act dlock" type="button"><i class="ti ti-device-mobile" aria-hidden="true"></i>Add to Apple Pay / Google Pay</button>
-        <button class="act dlock" type="button"><i class="ti ti-snowflake" aria-hidden="true"></i>Freeze card<span class="toggle"></span></button>
-      </div>
-      <div class="app-grid">
-        <div class="apanel">
-          <h3><i class="ti ti-list-check" aria-hidden="true"></i>Your progress</h3>
-          <ol class="asteps">
-            <li class="done"><span class="ic"><i class="ti ti-check" aria-hidden="true"></i></span><div><b id="d-signed">Signed in</b><small id="d-wallet"></small></div></li>
-            <li class="now"><span class="ic"><i class="ti ti-credit-card" aria-hidden="true"></i></span><div><b>Get your card</b><small>Add your mobile number and a starting balance</small></div></li>
-            <li class="todo"><span class="ic"><i class="ti ti-arrow-down-circle" aria-hidden="true"></i></span><div><b>Top up any time</b><small>With USDC, SOL or any token Jupiter can route</small></div></li>
-            <li class="todo"><span class="ic"><i class="ti ti-nfc" aria-hidden="true"></i></span><div><b>Spend</b><small>Online, Apple Pay and Google Pay</small></div></li>
-          </ol>
-        </div>
-        <div class="apanel">
-          <h3><i class="ti ti-shield-lock" aria-hidden="true"></i>Verification codes</h3>
-          <p class="muted">Online shops sometimes ask for a one-time code. Once you have your card, they land here.</p>
-          <div class="dempty"><i class="ti ti-message-2-code" aria-hidden="true"></i><span>No codes yet</span></div>
-        </div>
-      </div>
-      <div class="apanel" style="margin-top:20px;text-align:left">
-        <h3><i class="ti ti-list-details" aria-hidden="true"></i>Transactions</h3>
-        <div class="dempty"><i class="ti ti-receipt" aria-hidden="true"></i><span>Your top-ups and payments show here</span></div>
+<div class="shell" id="shell" hidden>
+  <aside class="sb">
+    <a href="/" class="sb-brand" aria-label="CryptoCash home"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</a>
+    <nav class="sb-nav" aria-label="Dashboard">
+      <div class="sb-g"><span>Money</span><button type="button" data-sec="overview"><i class="ti ti-layout-grid" aria-hidden="true"></i>Overview</button><button type="button" data-sec="topup"><i class="ti ti-circle-plus" aria-hidden="true"></i>Top up</button><button type="button" data-sec="history"><i class="ti ti-receipt" aria-hidden="true"></i>History</button></div>
+      <div class="sb-g"><span>Card</span><button type="button" data-sec="cards"><i class="ti ti-credit-card" aria-hidden="true"></i>Cards</button><button type="button" data-sec="codes"><i class="ti ti-shield-lock" aria-hidden="true"></i>Verification codes</button></div>
+      <div class="sb-g"><span>Settings</span><button type="button" data-sec="account"><i class="ti ti-user-circle" aria-hidden="true"></i>Account details</button><button type="button" data-sec="security"><i class="ti ti-key" aria-hidden="true"></i>Security</button><button type="button" data-sec="help"><i class="ti ti-help-circle" aria-hidden="true"></i>Help and docs</button></div>
+    </nav>
+    <button type="button" class="sb-out" id="signout"><i class="ti ti-logout" aria-hidden="true"></i>Sign out</button>
+  </aside>
+
+  <div class="sbody">
+    <div class="tb">
+      <div class="crumb"><span id="crumb-g">Money</span><span class="sep" aria-hidden="true">/</span><b id="crumb-s">Overview</b></div>
+      <label class="srch"><i class="ti ti-search" aria-hidden="true"></i><span class="sr">Search</span><input id="q" type="search" placeholder="Search merchants, amounts" autocomplete="off"><kbd>/</kbd></label>
+      <div class="tb-r">
+        <span class="chain"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="">Solana</span>
+        <button type="button" class="tb-ic" id="bell" aria-label="Verification codes"><i class="ti ti-bell" aria-hidden="true"></i><span class="bdot" id="bdot" hidden></span></button>
+        <button type="button" class="tb-acct" id="acct"><span class="ldot" aria-hidden="true"></span><span id="acct-l"></span></button>
       </div>
     </div>
 
-    <div id="v-new" hidden>
-      <h1>Get your card<span class="dot">.</span></h1>
+    <div class="scols">
+      <main class="smain appv" id="smain">
+        <div class="credit" id="credit" hidden></div>
+        <div class="switching" id="switching" hidden><i class="ti ti-loader-2 spin" aria-hidden="true"></i>Switching on. Your card works a few minutes after its first top-up. This page updates by itself.</div>
+
+        <section class="sec" data-sec="overview" hidden>
+          <h1>Overview</h1>
+          <p class="sub" id="ov-sub">Your card, balance and payments in one place.</p>
+          <div class="stats">
+            <div class="stat"><small>Balance</small><b id="st-bal">$0.00</b></div>
+            <div class="stat"><small>Card</small><b id="st-card">Not yet</b></div>
+            <div class="stat"><small>Spent this month</small><b id="st-spent">$0.00</b></div>
+          </div>
+          <div class="box" id="ov-steps">
+            <h3>Getting started</h3>
+            <ol class="asteps">
+              <li class="done"><span class="ic"><i class="ti ti-check" aria-hidden="true"></i></span><div><b>Signed in</b><small id="ov-signed"></small></div></li>
+              <li class="now" id="ov-s2"><span class="ic"><i class="ti ti-credit-card" aria-hidden="true"></i></span><div><b>Get your card</b><small>Add your mobile number and a starting balance</small></div></li>
+              <li class="todo"><span class="ic"><i class="ti ti-circle-plus" aria-hidden="true"></i></span><div><b>Top up any time</b><small>With USDC, SOL or any token Jupiter can route</small></div></li>
+              <li class="todo"><span class="ic"><i class="ti ti-nfc" aria-hidden="true"></i></span><div><b>Spend</b><small>Online, Apple Pay and Google Pay</small></div></li>
+            </ol>
+          </div>
+          <div class="box">
+            <div class="boxh"><h3>Recent activity</h3><button type="button" class="linkb" data-go="history">See all</button></div>
+            <div id="tx-recent"></div>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="topup" hidden>
+          <h1>Top up</h1>
+          <p class="sub">Add money from Phantom, any Solana wallet or an exchange.</p>
+          <div class="box narrow" id="tu-card">
+            <form id="topup-form" class="tform" novalidate>
+              <label class="lab" for="t-amt">Amount</label>
+              <div class="amtwrap"><span>$</span><input class="aamt" id="t-amt" type="number" inputmode="decimal" step="1" min="9"></div>
+              <div class="achips"><button type="button" class="chipb" data-t="25">$25</button><button type="button" class="chipb" data-t="50">$50</button><button type="button" class="chipb" data-t="100">$100</button><button type="button" class="chipb" data-t="250">$250</button></div>
+              <div class="note" id="t-min"></div>
+              <button class="btn full" id="t-go" type="submit">Continue to payment</button>
+              <div class="msg err" id="t-err" role="alert"></div>
+            </form>
+          </div>
+          <div class="box narrow center" id="tu-none">
+            <div class="dico"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+            <p class="et">Get your card first</p>
+            <p class="es">Your first top-up comes with your card. After that, top up here any time.</p>
+            <button type="button" class="btn getcard">Get your card</button>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="history" hidden>
+          <h1>History</h1>
+          <p class="sub">Every purchase, top up and refund on your card.</p>
+          <div class="fchips" role="group" aria-label="Filter"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="purchase">Purchases</button><button type="button" data-f="topup">Top ups</button><button type="button" data-f="refund">Refunds</button></div>
+          <div class="box tbl">
+            <div class="thead"><span>Merchant</span><span>Date</span><span>Status</span><span>Amount</span></div>
+            <div id="tx"></div>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="cards" hidden>
+          <h1>Cards</h1>
+          <p class="sub">Your virtual card for online, Apple Pay and Google Pay.</p>
+          <div class="box narrow" id="cd-card">
+            <div class="krow" id="c-last4-r"><span>Card</span><b id="c-last4" class="mono"></b></div><div class="krow" id="c-exp-r"><span>Expiry</span><b id="c-exp" class="mono"></b></div><div class="krow" id="c-status-r"><span>Status</span><b id="c-status" class=""></b></div><div class="krow" id="c-works-r"><span>Works with</span><b id="c-works" class=""></b></div>
+            <div class="krow"><span>Card details</span><button type="button" class="linkb" data-act="reveal">Show</button></div>
+            <div class="krow"><span>Apple Pay and Google Pay</span><button type="button" class="linkb" data-act="wallet-btn">Add</button></div>
+          </div>
+          <div class="box narrow center" id="cd-none">
+            <div class="dico"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+            <p class="et">No card yet</p>
+            <p class="es">No KYC. Just your mobile number and a starting balance.</p>
+            <button type="button" class="btn getcard">Get your card</button>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="codes" hidden>
+          <h1>Verification codes</h1>
+          <p class="sub">Shops sometimes ask for a one-time code. It lands here within seconds.</p>
+          <div class="box narrow">
+            <div class="boxh"><h3>Latest codes</h3><button type="button" class="linkb" id="codes-refresh">Refresh</button></div>
+            <div id="codes"></div>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="account" hidden>
+          <h1>Account details</h1>
+          <p class="sub">What we hold for your account. No ID, no KYC.</p>
+          <div class="box narrow">
+            <div class="krow" id="ac-login-r"><span>Signed in with</span><b id="ac-login" class=""></b></div><div class="krow" id="ac-phone-r"><span>Mobile</span><b id="ac-phone" class=""></b></div><div class="krow" id="ac-email-r"><span>Email</span><b id="ac-email" class=""></b></div><div class="krow" id="ac-id-r"><span>Account ID</span><b id="ac-id" class="mono wrapv"></b></div>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="security" hidden>
+          <h1>Security</h1>
+          <p class="sub">Choose how you log in. Every login opens the same card and balance.</p>
+          <div class="box narrow">
+    <div class="loginsp" id="logins">
+      <h3>Ways to log in</h3>
+      <p class="muted">Add more ways to open this account. Each one gets you back to the same card and balance.</p>
+      <div id="lg-list"></div>
+      <div class="lg-add">
+        <button class="act" id="lg-phantom" type="button" hidden><i class="ti ti-ghost-2" aria-hidden="true"></i>Add Phantom</button>
+        <button class="act" id="lg-email" type="button" hidden><i class="ti ti-mail" aria-hidden="true"></i>Add email</button>
+        <button class="act" id="lg-phone" type="button" hidden><i class="ti ti-device-mobile" aria-hidden="true"></i>Add phone</button>
+      </div>
+      <form id="lg-form" class="lg-form" hidden novalidate>
+        <label class="lab" for="lg-val" id="lg-lab">Email</label>
+        <input class="aamt sm" id="lg-val">
+        <button class="btn full" id="lg-send" type="submit">Send code</button>
+        <div id="lg-codewrap" hidden>
+          <label class="lab" for="lg-code">6-digit code</label>
+          <input class="aamt code6" id="lg-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+          <button class="btn full" id="lg-verify" type="button">Verify and add</button>
+        </div>
+        <div class="msg err" id="lg-err" role="alert"></div>
+        <button class="btn ghost full" id="lg-cancel" type="button">Cancel</button>
+      </form>
+    </div>
+          </div>
+        </section>
+
+        <section class="sec" data-sec="help" hidden>
+          <h1>Help and docs</h1>
+          <p class="sub">Answers to most questions, in plain words.</p>
+          <div class="hgrid">
+            <a class="hcard" href="/how-it-works"><i class="ti ti-route" aria-hidden="true"></i><b>How it works</b><small>From wallet to card in a few minutes</small></a>
+            <a class="hcard" href="/fees"><i class="ti ti-receipt-2" aria-hidden="true"></i><b>Fees</b><small>Every cost, up front</small></a>
+            <a class="hcard" href="/faq"><i class="ti ti-message-question" aria-hidden="true"></i><b>FAQ</b><small>Common questions</small></a>
+            <a class="hcard" href="/docs"><i class="ti ti-book" aria-hidden="true"></i><b>Docs</b><small>Step-by-step guides</small></a>
+            <a class="hcard" href="/whitepaper"><i class="ti ti-file-text" aria-hidden="true"></i><b>Whitepaper</b><small>How the product works</small></a>
+            <a class="hcard" id="help-x" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><b>Message us</b><small>We reply on X</small></a>
+          </div>
+        </section>
+
+    <div id="v-new" class="flow" hidden>
+      <h1>Get your card</h1>
       <p class="sub">No KYC. A virtual card for online, Apple Pay and Google Pay. No ID, just your mobile number.</p>
       <form class="apanel formp" id="new-form" novalidate>
         <label class="lab" for="n-phone">Mobile number</label>
@@ -112,11 +234,11 @@
         <div class="note left" id="n-price">Minimum $10. Your exact total shows before you pay.</div>
         <button class="btn full" id="n-go" type="submit">Continue to payment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
         <div class="msg err" id="n-err" role="alert"></div>
-        <button class="btn ghost full" id="n-back" type="button">Back to dashboard</button>
+        <button class="btn ghost full" id="n-back" type="button">Back to overview</button>
       </form>
     </div>
 
-    <div id="v-pay" hidden>
+    <div id="v-pay" class="flow" hidden>
       <h1 id="p-title">Pay<span class="dot">.</span></h1>
       <div class="app-grid">
         <div class="apanel">
@@ -158,71 +280,36 @@
       </div>
     </div>
 
-    <div id="v-card" hidden>
-      <div class="ascene" style="margin:6px 0 34px"><div class="acard" id="card-face"></div></div>
-      <div class="switching" id="switching" hidden><i class="ti ti-loader-2 spin" aria-hidden="true"></i>Switching on… your card works a few minutes after its first top-up. This page updates by itself.</div>
-      <div class="balbig"><span id="bal"></span><small id="bal-asof"></small></div>
+      </main>
 
-      <div class="actions">
-        <button class="act" id="reveal"><i class="ti ti-eye" aria-hidden="true"></i>Show card details</button>
-        <button class="act" id="wallet-btn"><i class="ti ti-device-mobile" aria-hidden="true"></i>Add to Apple Pay / Google Pay</button>
-        <button class="act tog" id="freeze" aria-pressed="false"><i class="ti ti-snowflake" aria-hidden="true"></i>Freeze card<span class="toggle"></span></button>
-      </div>
-      <div class="apanel det" id="det" hidden></div>
-      <div class="apanel det" id="wallet-box" hidden></div>
-
-      <div class="app-grid">
-        <div class="apanel">
-          <h3><i class="ti ti-arrow-down-circle" aria-hidden="true"></i>Top up</h3>
-          <form id="topup-form" novalidate>
-            <label class="lab" for="t-amt">Amount</label>
-            <div class="amtwrap"><span>$</span><input class="aamt" id="t-amt" type="number" inputmode="decimal" step="1" min="9"></div>
-            <div class="note left" id="t-min"></div>
-            <button class="btn full" id="t-go" type="submit">Continue to payment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-            <div class="msg err" id="t-err" role="alert"></div>
+      <aside class="cside" aria-label="Your card">
+        <div class="cbox">
+          <div class="acard ghostc" id="card-face"></div>
+          <div class="cbal"><small>Balance</small><b id="bal">$0.00</b><em id="bal-asof"></em></div>
+          <div class="cacts">
+            <button type="button" id="reveal"><i class="ti ti-eye" aria-hidden="true"></i>Details</button>
+            <button type="button" id="wallet-btn"><i class="ti ti-device-mobile" aria-hidden="true"></i>Wallet pay</button>
+            <button type="button" id="freeze" aria-pressed="false"><i class="ti ti-snowflake" aria-hidden="true"></i><span>Freeze</span></button>
+          </div>
+          <div class="det" id="det" hidden></div>
+          <div class="det" id="wallet-box" hidden></div>
+          <form class="cfoot" id="cs-topup" novalidate hidden>
+            <label class="lab" for="t-amt2">Top up amount</label>
+            <div class="amtwrap sm"><span>$</span><input class="aamt" id="t-amt2" type="number" inputmode="decimal" step="1" min="9"></div>
+            <button class="btn full" id="t-go2" type="submit">Continue to payment</button>
+            <p class="note" id="t-min2"></p>
+            <div class="msg err" id="t-err2" role="alert"></div>
           </form>
-          <div class="arow" style="margin-top:18px"><span>Card</span><b id="c-last4"></b></div>
-          <div class="arow"><span>Expiry</span><b id="c-exp"></b></div>
-          <div class="arow"><span>Status</span><b id="c-status"></b></div>
+          <div class="cfoot" id="cs-get">
+            <button type="button" class="btn full getcard">Get your card</button>
+            <p class="note" id="d-fee">You see the full total before you pay.</p>
+          </div>
         </div>
-        <div class="apanel">
-          <h3><i class="ti ti-shield-lock" aria-hidden="true"></i>Verification codes<button class="pill sm push" id="codes-refresh" aria-label="Refresh codes"><i class="ti ti-refresh" aria-hidden="true"></i></button></h3>
-          <p class="muted">Online shops sometimes ask for a one-time code. It lands here.</p>
-          <div id="codes"></div>
-        </div>
-      </div>
-
-      <div class="apanel" style="margin-top:20px;text-align:left">
-        <h3><i class="ti ti-list-details" aria-hidden="true"></i>Transactions<button class="pill sm push" id="tx-refresh" aria-label="Refresh transactions"><i class="ti ti-refresh" aria-hidden="true"></i></button></h3>
-        <div id="tx"></div>
-      </div>
+      </aside>
     </div>
+  </div>
+</div>
 
-
-    <div class="apanel loginsp" id="logins" hidden>
-      <h3><i class="ti ti-key" aria-hidden="true"></i>Ways to log in</h3>
-      <p class="muted">Add more ways to open this account. Each one gets you back to the same card and balance.</p>
-      <div id="lg-list"></div>
-      <div class="lg-add">
-        <button class="act" id="lg-phantom" type="button" hidden><i class="ti ti-ghost-2" aria-hidden="true"></i>Add Phantom</button>
-        <button class="act" id="lg-email" type="button" hidden><i class="ti ti-mail" aria-hidden="true"></i>Add email</button>
-        <button class="act" id="lg-phone" type="button" hidden><i class="ti ti-device-mobile" aria-hidden="true"></i>Add phone</button>
-      </div>
-      <form id="lg-form" class="lg-form" hidden novalidate>
-        <label class="lab" for="lg-val" id="lg-lab">Email</label>
-        <input class="aamt sm" id="lg-val">
-        <button class="btn full" id="lg-send" type="submit">Send code</button>
-        <div id="lg-codewrap" hidden>
-          <label class="lab" for="lg-code">6-digit code</label>
-          <input class="aamt code6" id="lg-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
-          <button class="btn full" id="lg-verify" type="button">Verify and add</button>
-        </div>
-        <div class="msg err" id="lg-err" role="alert"></div>
-        <button class="btn ghost full" id="lg-cancel" type="button">Cancel</button>
-      </form>
-    </div>
-  </section>
-</main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -240,7 +327,8 @@
 <script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
 <script src="/assets/app.js"></script>
 <script>
-document.querySelectorAll('.chipb').forEach(b => b.addEventListener('click', () => { document.getElementById('n-amt').value = b.dataset.v; }));
+document.querySelectorAll('.chipb[data-v]').forEach(b => b.addEventListener('click', () => { document.getElementById('n-amt').value = b.dataset.v; }));
+document.querySelectorAll('.chipb[data-t]').forEach(b => b.addEventListener('click', () => { document.getElementById('t-amt').value = b.dataset.t; }));
 </script>
 </body>
 </html>

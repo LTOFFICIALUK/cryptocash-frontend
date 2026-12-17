@@ -43,18 +43,34 @@
   }
 
   // ---------- views ----------
+  const SECS = { overview: ['Money', 'Overview'], topup: ['Money', 'Top up'], history: ['Money', 'History'], cards: ['Card', 'Cards'], codes: ['Card', 'Verification codes'], account: ['Settings', 'Account details'], security: ['Settings', 'Security'], help: ['Settings', 'Help and docs'] };
+  state.sec = SECS[location.hash.slice(1)] ? location.hash.slice(1) : 'overview';
   function show(view) {
-    ['v-signin', 'v-dash', 'v-new', 'v-pay', 'v-card'].forEach(v => $(v).hidden = v !== view);
-    const lp = $('logins'); lp.hidden = !(token && (view === 'v-dash' || view === 'v-card')); if (!lp.hidden) loadLogins();
     stopTimers();
-    scrollTo({ top: 0, behavior: 'smooth' });
+    const inApp = view !== 'v-signin';
+    document.body.classList.toggle('inapp', inApp);
+    $('shell').hidden = !inApp; $('pub').hidden = inApp;
+    if (!inApp) { $('v-signin').hidden = false; scrollTo({ top: 0 }); return; }
+    state.flow = (view === 'v-new' || view === 'v-pay') ? view : null;
+    if (view === 'v-dash') { state.card = null; renderEmpty(); }
+    go(null);
+  }
+  function go(sec) {
+    if (sec) { state.flow = null; state.sec = sec; try { history.replaceState(null, '', '#' + sec); } catch (e) {} }
+    document.querySelectorAll('#smain .sec').forEach(x => { x.hidden = !!state.flow || x.dataset.sec !== state.sec; });
+    $('v-new').hidden = state.flow !== 'v-new'; $('v-pay').hidden = state.flow !== 'v-pay';
+    const [g, n] = state.flow === 'v-new' ? ['Card', 'Get your card'] : state.flow === 'v-pay' ? ['Money', 'Payment'] : SECS[state.sec];
+    $('crumb-g').textContent = g; $('crumb-s').textContent = n;
+    document.querySelectorAll('.sb-nav [data-sec]').forEach(b => { const on = !state.flow && b.dataset.sec === state.sec; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+    if (!state.flow && state.sec === 'security') loadLogins();
+    if (!state.flow && state.sec === 'account') loadAccount();
+    scrollTo({ top: 0 });
   }
   function stopTimers() { ['pay', 'switch', 'codes', 'eta'].forEach(k => { clearInterval(state.timers[k]); clearTimeout(state.timers[k]); }); }
 
   function setHeader() {
-    const b = $('connect');
-    b.querySelector('span').textContent = token ? loginLabel() : 'Get started';
-    $('signout').hidden = !token;
+    $('acct-l').textContent = token ? loginLabel() : '';
+    $('ov-signed').textContent = !login || login.kind === 'phantom' ? 'With Phantom' : login.kind === 'phone' ? 'With your phone' : 'With your email';
   }
   const short = w => w ? w.slice(0, 4) + '…' + w.slice(-4) : '';
 
@@ -96,7 +112,7 @@
         ? (login && login.kind !== 'phantom' ? 'We\'ll contact you at ' + esc(login.value) + ' to return it. Message us on X if you have any questions.' : 'We\'re sending it back to your wallet. Message us on X if you have any questions.')
         : 'Your last card didn\'t go through, so we\'re making you a new one with this money. No need to pay again. It appears here by itself.'}</span></div>`;
       el.hidden = false;
-      clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (!$('v-new').hidden || !$('v-dash').hidden || !$('v-card').hidden) loadCards(); }, 30000);
+      clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (token && $('v-pay').hidden) loadCards(); }, 30000);
     } catch (e) {}
   }
 
@@ -114,8 +130,6 @@
   // Empty dashboard: a signed-in customer sees exactly where everything will live before buying a card.
   function showDash() {
     show('v-dash');
-    $('d-signed').textContent = !login || login.kind === 'phantom' ? 'Signed in with Phantom' : login.kind === 'phone' ? 'Signed in with your phone' : 'Signed in with your email';
-    $('d-wallet').textContent = login ? login.value : (wallet || '');
     if (!state.dashFee && window.CC && window.CC.api) {
       state.dashFee = true;
       fetch(window.CC.api + '/api/pricing').then(r => r.json()).then(p => { $('d-fee').textContent = 'One-time card fee ' + usd(p.card_issue_usd) + ', plus your starting balance. You see the full total before you pay.'; }).catch(() => {});
@@ -124,14 +138,16 @@
 
   function cardFace(c) {
     const pending = c.activation_pending;
-    const num = pending ? 'Switching on' : '••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;' + esc(c.last4 || '••••');
+    const num = c.placeholder ? 'Your card appears here' : pending ? 'Switching on' : '••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;' + esc(c.last4 || '••••');
     const exp = !pending && c.expiry ? esc(c.expiry) : '••/••';
     return `<div class="cf-tex"></div><div class="cf-top"><span class="wm">cryptocash</span><img class="mk" src="/assets/mark.svg" alt=""></div><div class="cf-mid"><svg class="cf-chip" viewBox="0 0 50 38" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EAC8"/><stop offset=".45" stop-color="#C9B57E"/><stop offset=".7" stop-color="#E8D9A8"/><stop offset="1" stop-color="#B59F63"/></linearGradient></defs><rect x=".5" y=".5" width="49" height="37" rx="7" fill="url(#cfg)" stroke="rgba(0,0,0,.25)"/><g fill="none" stroke="rgba(60,45,10,.45)" stroke-width="1"><path d="M17 .5v11M33 .5v11M17 37.5v-11M33 37.5v-11M.5 13h12M.5 25h12M49.5 13h-12M49.5 25h-12"/><rect x="12.5" y="11.5" width="25" height="15" rx="3"/></g></svg><svg class="cf-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg></div><div class="cf-num">${num}</div><div class="cf-bot"><div><small>Valid thru</small><b>${exp}</b></div><span class="tag">${c.frozen ? 'frozen' : 'debit'}</span></div>`;
   }
 
   async function openCard(id) {
     show('v-card');
+    $('card-face').className = 'acard';
     $('card-face').innerHTML = cardFace({ activation_pending: true });
+    setHasCard(true);
     try {
       const r = await api('/api/cards/' + encodeURIComponent(id));
       state.card = r.card; renderCard();
@@ -142,8 +158,9 @@
 
   function renderCard() {
     const c = state.card; if (!c) return;
+    $('card-face').className = 'acard' + (c.frozen ? ' frozen' : '');
     $('card-face').innerHTML = cardFace(c);
-    $('card-face').classList.toggle('frozen', !!c.frozen);
+    setHasCard(true);
     const sw = c.activation_pending;
     $('switching').hidden = !sw;
     $('bal').textContent = sw ? 'Switching on…' : (c.balance_usd !== null ? usd(c.balance_usd) : 'Loading…');
@@ -151,11 +168,17 @@
     $('c-last4').textContent = sw ? 'Shown once switched on' : '•••• ' + (c.last4 || '');
     $('c-exp').textContent = sw ? 'Shown once switched on' : (c.expiry || '');
     $('c-status').textContent = c.status === 'failed' ? 'Cancelled and refunded' : sw ? 'Switching on' : c.frozen ? 'Frozen' : 'Active';
-    const fz = $('freeze'); fz.classList.toggle('on', !!c.frozen); fz.setAttribute('aria-pressed', String(!!c.frozen));
+    $('c-works').textContent = 'Online, Apple Pay, Google Pay';
+    $('st-bal').textContent = sw ? '$0.00' : (c.balance_usd !== null ? usd(c.balance_usd) : '$0.00');
+    $('st-card').textContent = $('c-status').textContent;
+    $('ov-steps').hidden = !sw; $('ov-s2').className = 'done';
+    $('ov-sub').textContent = sw ? 'Your card is switching on. It works a few minutes after its first top-up.' : 'Your card, balance and payments in one place.';
+    const fz = $('freeze'); fz.classList.toggle('on', !!c.frozen); fz.setAttribute('aria-pressed', String(!!c.frozen)); fz.querySelector('span').textContent = c.frozen ? 'Unfreeze' : 'Freeze';
     ['reveal', 'wallet-btn', 'freeze'].forEach(id => $(id).toggleAttribute('data-locked', !!sw));
     const min = c.first_topup_done ? 9 : (c.first_topup_min_usd || 10);
     $('t-min').textContent = c.first_topup_done ? 'Minimum $9.' : `First top-up: minimum $${min}. Your card switches on a few minutes after it lands.`;
-    $('t-amt').min = min; if (!$('t-amt').value) $('t-amt').placeholder = String(min);
+    $('t-min2').textContent = $('t-min').textContent;
+    ['t-amt', 't-amt2'].forEach(k => { $(k).min = min; if (!$(k).value) $(k).placeholder = String(min); });
     clearInterval(state.timers.switch);
     if (sw && c.status !== 'failed') state.timers.switch = setInterval(refreshCard, 45000);
   }
@@ -166,19 +189,57 @@
     catch (e) { if (e.code !== 'PROVIDER_BUSY') toast(e.message, 'err'); }
   }
 
+  const txKind = t => t.amount_usd > 0 ? (/refund|revers/i.test((t.description || '') + ' ' + (t.type || '')) ? 'refund' : 'topup') : 'purchase';
+  const txStatus = t => t.status === 'declined' || t.decline_reason ? ['Declined', 'bad'] : /pend/i.test(t.status || '') ? ['Pending', 'wait'] : ['Complete', 'ok'];
+  function txRow(t) {
+    const k = txKind(t), [st, sc] = txStatus(t);
+    const icon = sc === 'bad' ? 'ti-ban' : k === 'topup' ? 'ti-arrow-down-left' : k === 'refund' ? 'ti-arrow-back-up' : 'ti-shopping-bag';
+    const d = t.date ? new Date(t.date) : null;
+    return `<div class="trow"><span class="tm"><span class="txi"><i class="ti ${icon}" aria-hidden="true"></i></span><span class="tmt"><b>${esc(t.description || (k === 'topup' ? 'Top up' : 'Card payment'))}</b><small>${d ? esc(d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })) : ''}${t.decline_reason ? ' · ' + esc(t.decline_reason) : ''}</small></span></span><span class="td">${d ? esc(d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</span><span class="ts ${sc}">${st}</span><span class="ta ${t.amount_usd > 0 ? 'in' : ''}">${t.amount_usd > 0 ? '+' : ''}${usd(t.amount_usd)}</span></div>`;
+  }
+  const emptyBox = (icon, a, b) => `<div class="tempty"><div class="dico"><i class="ti ${icon}" aria-hidden="true"></i></div><p class="et">${a}</p><p class="es">${b}</p></div>`;
+  function renderTx() {
+    const rows = state.tx || [], q = ($('q').value || '').trim().toLowerCase(), f = state.txf || 'all';
+    const list = rows.filter(t => (f === 'all' || txKind(t) === f) && (!q || (t.description || '').toLowerCase().includes(q) || String(Math.abs(t.amount_usd)).includes(q)));
+    $('tx').innerHTML = list.length ? list.map(txRow).join('') : rows.length ? emptyBox('ti-search', 'Nothing matches', 'Try another search or filter.') : emptyBox('ti-history', 'No transactions yet', 'Top up and use your card. Everything lists here.');
+    $('tx-recent').innerHTML = rows.length ? rows.slice(0, 5).map(txRow).join('') : emptyBox('ti-history', 'No activity yet', state.card ? 'Your top-ups and purchases show here.' : 'Get your card and top up. Activity shows here.');
+    const now = new Date();
+    const spent = rows.filter(t => t.amount_usd < 0 && txStatus(t)[1] !== 'bad' && t.date && new Date(t.date).getMonth() === now.getMonth() && new Date(t.date).getFullYear() === now.getFullYear()).reduce((a, t) => a - t.amount_usd, 0);
+    $('st-spent').textContent = usd(spent);
+  }
   async function loadTx() {
-    const box = $('tx');
     try {
       const r = await api('/api/cards/' + encodeURIComponent(state.card.id) + '/transactions');
-      const rows = r.data || [];
-      box.innerHTML = rows.length ? rows.map(t => `
-        <div class="txr">
-          <span class="txi"><i class="ti ${t.amount_usd > 0 ? 'ti-arrow-down-left' : t.status === 'declined' || t.decline_reason ? 'ti-ban' : 'ti-shopping-bag'}" aria-hidden="true"></i></span>
-          <span class="txd"><b>${esc(t.description || 'Card')}</b><small>${t.date ? esc(new Date(t.date).toLocaleString()) : ''}${t.decline_reason ? ' · ' + esc(t.decline_reason) : ''}</small></span>
-          <span class="txa ${t.amount_usd > 0 ? 'in' : ''}">${t.amount_usd > 0 ? '+' : ''}${usd(t.amount_usd)}</span>
-        </div>`).join('') + (r.stale ? '<div class="note">Refreshing in a moment.</div>' : '')
-        : `<div class="empty" style="padding:34px 16px"><i class="ti ti-sparkles" aria-hidden="true"></i><h4>Your first payment shows here</h4><p>Top-ups and purchases appear in real time.</p></div>`;
-    } catch (e) { box.innerHTML = `<div class="note">${esc(e.message)}</div>`; }
+      state.tx = r.data || []; renderTx();
+    } catch (e) { $('tx').innerHTML = `<div class="note">${esc(e.message)}</div>`; }
+  }
+
+  function setHasCard(has) {
+    $('cs-topup').hidden = !has; $('cs-get').hidden = has;
+    $('tu-card').hidden = !has; $('tu-none').hidden = has;
+    $('cd-card').hidden = !has; $('cd-none').hidden = has;
+    ['reveal', 'wallet-btn', 'freeze'].forEach(k => $(k).toggleAttribute('data-locked', !has));
+  }
+  function renderEmpty() {
+    const f = $('card-face'); f.className = 'acard ghostc'; f.innerHTML = cardFace({ placeholder: true });
+    $('bal').textContent = '$0.00'; $('bal-asof').textContent = ''; $('switching').hidden = true;
+    $('st-bal').textContent = '$0.00'; $('st-card').textContent = 'Not yet';
+    $('ov-steps').hidden = false; $('ov-s2').className = 'now';
+    $('ov-sub').textContent = 'This is your dashboard. Get your card to switch everything on. No KYC.';
+    $('codes').innerHTML = emptyBox('ti-shield-lock', 'No codes yet', 'Once you have your card, shop codes land here.'); $('bdot').hidden = true;
+    det(); setHasCard(false); state.tx = []; renderTx();
+  }
+  function det() { clearInterval(state.timers.det); $('det').innerHTML = ''; $('det').hidden = true; $('wallet-box').innerHTML = ''; $('wallet-box').hidden = true; }
+
+  async function loadAccount() {
+    try {
+      const me = await api('/api/me');
+      const lg = me.login || login;
+      $('ac-login').textContent = !lg || lg.kind === 'phantom' ? 'Phantom' : lg.kind === 'phone' ? 'Phone' : 'Email';
+      $('ac-phone').textContent = me.phone || ''; $('ac-phone-r').hidden = !me.phone;
+      $('ac-email').textContent = me.email || ''; $('ac-email-r').hidden = !me.email;
+      $('ac-id').textContent = me.wallet || wallet || '';
+    } catch (e) {}
   }
 
   async function loadCodes() {
@@ -186,9 +247,10 @@
     try {
       const r = await api('/api/cards/' + encodeURIComponent(state.card.id) + '/codes');
       const codes = r.codes || [];
+      $('bdot').hidden = !codes.length;
       $('codes').innerHTML = codes.length ? codes.map(c => `
         <div class="code"><span class="cv">${esc(c.code)}</span><span class="ck">${esc(String(c.kind || '').replace(/_/g, ' ').replace('payment 3ds', 'Online payment check'))}<small>${c.received_at ? esc(new Date(c.received_at).toLocaleTimeString()) : ''}</small></span><button class="pill sm" data-copy="${esc(c.code)}"><i class="ti ti-copy" aria-hidden="true"></i></button></div>`).join('')
-        : `<div class="note">When a shop asks for a code, it appears here within seconds.</div>`;
+        : emptyBox('ti-shield-lock', 'No codes right now', 'When a shop asks for a code, it appears here within seconds.');
     } catch (e) { if (e.code !== 'PROVIDER_BUSY') $('codes').innerHTML = `<div class="note">${esc(e.message)}</div>`; }
   }
 
@@ -210,15 +272,16 @@
 
   async function startTopup(e) {
     e.preventDefault();
-    const c = state.card; const amount = Number($('t-amt').value);
+    const sfx = e.currentTarget.id === 'cs-topup' ? '2' : '';
+    const c = state.card; const amount = Number($('t-amt' + sfx).value);
     const min = c.first_topup_done ? 9 : (c.first_topup_min_usd || 10);
-    if (!(amount >= min)) return fieldErr('t-err', `The minimum is $${min}.`);
-    fieldErr('t-err', '');
-    const btn = $('t-go'); btn.disabled = true;
+    if (!(amount >= min)) return fieldErr('t-err' + sfx, `The minimum is $${min}.`);
+    fieldErr('t-err' + sfx, '');
+    const btn = $('t-go' + sfx); btn.disabled = true;
     try {
       const r = await api('/api/checkout/topup', { method: 'POST', body: { card_id: c.id, amount_usd: amount } });
       state.payment = r.payment; renderPay();
-    } catch (err) { fieldErr('t-err', err.message); } finally { btn.disabled = false; }
+    } catch (err) { fieldErr('t-err' + sfx, err.message); } finally { btn.disabled = false; }
   }
 
   function fieldErr(id, msg) { $(id).textContent = msg; }
@@ -395,6 +458,7 @@
 
   // ---------- card actions ----------
   async function reveal() {
+    if (!state.card) return toast('Get your card first. Then this switches on.');
     if (state.card.activation_pending) return toast('Card details show once your card is switched on.');
     const btn = $('reveal'); btn.disabled = true;
     try {
@@ -413,13 +477,15 @@
   function hideDetails() { clearInterval(state.timers.det); $('det').innerHTML = ''; $('det').hidden = true; }
 
   async function toggleFreeze() {
-    const c = state.card; if (c.activation_pending) return toast('Freeze works once your card is switched on.');
+    const c = state.card; if (!c) return toast('Get your card first. Then this switches on.');
+    if (c.activation_pending) return toast('Freeze works once your card is switched on.');
     const fz = $('freeze'); fz.disabled = true;
     try { const r = await api('/api/cards/' + encodeURIComponent(c.id) + (c.frozen ? '/unfreeze' : '/freeze'), { method: 'POST' }); c.frozen = r.frozen; renderCard(); toast(r.frozen ? 'Card frozen. New payments are blocked.' : 'Card unfrozen.', 'ok'); }
     catch (e) { toast(e.message, 'err'); } finally { fz.disabled = false; }
   }
 
   async function addToWallet() {
+    if (!state.card) return toast('Get your card first. Then this switches on.');
     if (state.card.activation_pending) return toast('Apple Pay and Google Pay work once your card is switched on.');
     const btn = $('wallet-btn'); btn.disabled = true;
     try {
@@ -455,6 +521,20 @@
   $('signout').addEventListener('click', () => signOut(false));
   $('new-form').addEventListener('submit', startNewCard);
   $('topup-form').addEventListener('submit', startTopup);
+  $('cs-topup').addEventListener('submit', startTopup);
+  document.querySelectorAll('.sb-nav [data-sec]').forEach(b => b.addEventListener('click', () => go(b.dataset.sec)));
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); const a = e.target.closest('[data-act]'); if (a) $(a.dataset.act).click(); });
+  $('bell').addEventListener('click', () => go('codes'));
+  $('acct').addEventListener('click', () => go('account'));
+  document.querySelectorAll('.fchips [data-f]').forEach(b => b.addEventListener('click', () => { state.txf = b.dataset.f; document.querySelectorAll('.fchips [data-f]').forEach(x => x.classList.toggle('on', x === b)); renderTx(); }));
+  $('q').addEventListener('input', () => { if (state.flow || state.sec !== 'history') go('history'); renderTx(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && token && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
+  document.querySelectorAll('.getcard').forEach(b => b.addEventListener('click', () => {
+    show('v-new');
+    if (login && login.kind === 'phone' && !$('n-phone').value) $('n-phone').value = login.value;
+    if (login && login.kind === 'email' && !$('n-email').value) $('n-email').value = login.value;
+  }));
+  try { if (window.CC && window.CC.x) $('help-x').href = window.CC.x; else $('help-x').href = '/faq'; } catch (e) {}
   $('p-phantom').addEventListener('click', payWithPhantom);
   $('p-back').addEventListener('click', () => { stopTimers(); state.card ? openCard(state.card.id) : loadCards(); });
   $('reveal').addEventListener('click', reveal);
@@ -469,7 +549,7 @@
     if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m)) return toast('Paste a valid token address.', 'err');
     tokenPick(m, m.slice(0, 4) + '…' + m.slice(-4), $('p-token').querySelector('img').src);
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.card && !$('v-card').hidden) { refreshCard(); loadCodes(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.card && token && !state.flow) { refreshCard(); loadCodes(); } });
 
   // pricing line from the live API
   fetch((API || '') + '/api/pricing').then(r => r.ok ? r.json() : null).then(p => {
@@ -478,13 +558,7 @@
   }).catch(() => {});
 
   setHeader();
-  $('d-get').addEventListener('click', () => {
-    show('v-new');
-    if (login && login.kind === 'phone' && !$('n-phone').value) $('n-phone').value = login.value;
-    if (login && login.kind === 'email' && !$('n-email').value) $('n-email').value = login.value;
-  });
-  $('n-back').addEventListener('click', () => showDash());
-  document.querySelectorAll('.dlock').forEach(b => b.addEventListener('click', () => toast('Get your card first. Then this switches on.')));
+  $('n-back').addEventListener('click', () => go('overview'));
   // ---------- email / phone sign-in ----------
   const auth = { kind: null, methods: { email: false, phone: false } };
   if (isMobile && !provider()) $('signin-btn').querySelector('span').textContent = 'Open in the Phantom app';
