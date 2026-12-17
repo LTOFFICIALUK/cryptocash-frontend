@@ -38,3 +38,5 @@
 .vc-fees .k{color:var(--faint);font-size:14px;margin-top:8px}
 .d-c .feed{border-radius:24px}
 @media (max-width:760px){.vc-panel{flex-direction:column;text-align:center;padding:30px 22px}.vc-fees{grid-template-columns:1fr}.vc-glass div{width:46%}}
+.vc-panel{margin-bottom:22vh}
+.vc-panel:nth-child(3){margin-bottom:6vh}

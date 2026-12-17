@@ -38,3 +38,8 @@
 .va-fees .k{color:var(--faint);font-size:14px;margin-top:10px}
 .va-final{display:flex;flex-direction:column;align-items:center;gap:34px;padding-bottom:150px}
 @media (max-width:640px){.va-steps{height:180px}.va-story{height:300vh}}
+.va-stage{gap:28px}
+.va-cardwrap{margin-top:56px}
+.va-tokens{top:-58px}
+.va-bal{bottom:10%}
+.d-a .va-card .nfc{top:45.5%}

@@ -46,3 +46,5 @@
 .vb-cta h2{font-size:clamp(70px,13vw,220px);line-height:.84}
 .vb-cta .btn{background:#0a0a0a;color:var(--ink)}
 @media (max-width:760px){.vb-grid,.vb-fees{grid-template-columns:1fr}.vb-cell,.vb-fees>div{border-right:0;border-bottom:1px solid var(--line2)}.vb-list div{flex-direction:column;align-items:center;text-align:center}.vb-list em{text-align:center}.vb-meta span:last-child{display:none}.vb-meta{justify-content:center}}
+.vb-bandwrap{position:relative;z-index:2;overflow:hidden;padding:26px 0}
+.vb-band{margin:0 -40px}
