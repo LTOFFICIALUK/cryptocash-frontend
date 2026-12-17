@@ -614,7 +614,7 @@
     try {
       const r = await api('/api/auth/logins');
       const have = new Set(r.logins.map(l => l.kind));
-      $('lg-list').innerHTML = r.logins.map(l => `<div class="lgrow"><span class="lgi"><i class="ti ${lgIcon[l.kind] || 'ti-key'}" aria-hidden="true"></i></span><div><b>${lgName[l.kind] || esc(l.kind)}</b><small class="${l.kind === 'phantom' ? 'mono' : ''}">${esc(l.value)}</small></div>${login && login.kind === l.kind && login.value === l.value ? '<em class="lgnow">This device</em>' : ''}</div>`).join('');
+      $('lg-list').innerHTML = r.logins.map(l => `<div class="lgrow"><span class="lgi">${l.kind === 'phantom' ? '<img src="/assets/phantom.svg" alt="">' : `<i class="ti ${lgIcon[l.kind] || 'ti-key'}" aria-hidden="true"></i>`}</span><div><b>${lgName[l.kind] || esc(l.kind)}</b><small class="${l.kind === 'phantom' ? 'mono' : ''}">${esc(l.value)}</small></div>${login && login.kind === l.kind && login.value === l.value ? '<em class="lgnow">This device</em>' : ''}</div>`).join('');
       $('lg-phantom').hidden = have.has('phantom');
       $('lg-email').hidden = have.has('email') || !r.methods.email;
       $('lg-phone').hidden = have.has('phone') || !r.methods.phone;
