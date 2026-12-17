@@ -41,6 +41,7 @@ const FAQ = [
   ['Topping up', 'What are the fees?', 'A one-time card fee and a percentage on each top-up. The Fees page shows both, and your exact total shows before you pay.'],
   ['Topping up', 'What if a payment fails?', 'Your money is never lost. If a card or top-up fails, the amount is held for you and retried until it lands.'],
   ['Using your card', 'Where does the card work?', 'Online checkouts, Apple Pay and Google Pay.'],
+  ['Using your card', 'Does this card work with subscription based purchases?', 'Yes. Use it for monthly and yearly subscriptions, for example an X Premium subscription. Keep enough on your card for each renewal and top up any time.'],
   ['Using your card', 'Are there limits?', 'No top-up limit. Spending up to $10,000 per payment and $300,000 a month, Apple Pay and Google Pay included.'],
   ['Using your card', 'How do I see my card number?', 'Tap Show card details in the app to see the number, expiry and CVV.'],
   ['Using your card', 'A shop asked me for a code. Where is it?', 'One-time verification codes appear in the app under Verification codes.'],
@@ -51,7 +52,7 @@ const FAQ = [
 const plus = '<i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C0D10" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>';
 const item = f => `<details><summary>${esc(f[1])}${plus}</summary><p class="muted">${esc(f[2])}</p></details>`;
 const faqList = $('#faqList');
-if (faqList) faqList.innerHTML = [0, 2, 4, 6, 8].map(i => item(FAQ[i])).join('');
+if (faqList) faqList.innerHTML = [0, 5, 7, 9, 10].map(i => item(FAQ[i])).join('');
 
 const faqAll = $('#faqAll');
 if (faqAll) {
