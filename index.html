@@ -216,10 +216,11 @@
     const addrs = [...new Set(top.filter(t => t.chainId === 'solana' && !skip.has(t.tokenAddress)).map(t => t.tokenAddress))].slice(0, 10);
     if (!addrs.length) return;
     const pairs = await fetch('https://api.dexscreener.com/tokens/v1/solana/' + addrs.join(',')).then(r => r.json());
+    const BAD = /hitler|nazi|n[i1]gg|kkk|rape|retard|jew|isis|terror|porn|cum|sex/i;
     const seen = new Map();
     for (const p of pairs) {
       const a = p.baseToken && p.baseToken.address, img = p.info && p.info.imageUrl;
-      if (a && img && addrs.includes(a) && !seen.has(a)) seen.set(a, { sym: p.baseToken.symbol, img });
+      if (a && img && addrs.includes(a) && !seen.has(a) && !BAD.test((p.baseToken.symbol || '') + ' ' + (p.baseToken.name || ''))) seen.set(a, { sym: p.baseToken.symbol, img });
     }
     const row = document.getElementById('tokens-row');
     [...seen.values()].slice(0, 8).forEach(t => {
