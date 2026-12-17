@@ -259,3 +259,4 @@ main:has(.appv){display:flex;flex-direction:column}
 .acard.ghostc .cf-nfc{color:var(--ink);opacity:.35}.acard.ghostc .cf-chip{opacity:.5}
 .acard.ghostc .cf-bot small,.acard.ghostc .tag{color:var(--soft)}
 #v-signin .sub{max-width:460px}
+.acard .wm,.acard .tag,.acard .mk,.acard .num{position:static!important;left:auto;top:auto;right:auto;bottom:auto}
