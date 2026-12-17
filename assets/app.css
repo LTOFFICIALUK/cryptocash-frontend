@@ -450,3 +450,4 @@ body.inapp{background:radial-gradient(700px 520px at 40% 12%,rgba(232,200,180,.4
   .tb{gap:10px}.tb-r{margin-left:auto}
   .tb-acct span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+.krow .linkb{margin:0;display:inline}
