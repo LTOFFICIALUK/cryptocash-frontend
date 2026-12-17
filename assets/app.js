@@ -15,6 +15,10 @@
 
   let token = null; try { token = localStorage.getItem('cc_token'); } catch (e) {}
   let wallet = null; try { wallet = localStorage.getItem('cc_wallet'); } catch (e) {}
+  let login = null; try { login = JSON.parse(localStorage.getItem('cc_login') || 'null'); } catch (e) {}
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const phantomBrowse = () => 'https://phantom.app/ul/browse/' + encodeURIComponent(location.href) + '?ref=' + encodeURIComponent(location.origin);
+  const loginLabel = () => !login ? short(wallet) : login.kind === 'phone' ? '•••• ' + login.value.slice(-4) : (login.value.length > 22 ? login.value.slice(0, 8) + '…' + login.value.slice(login.value.indexOf('@')) : login.value);
   let state = { cards: [], card: null, payment: null, timers: {} };
 
   const provider = () => (window.phantom && window.phantom.solana && window.phantom.solana.isPhantom) ? window.phantom.solana : null;
@@ -48,7 +52,7 @@
 
   function setHeader() {
     const b = $('connect');
-    b.querySelector('span').textContent = token ? short(wallet) : 'Log in';
+    b.querySelector('span').textContent = token ? loginLabel() : 'Log in';
     $('signout').hidden = !token;
   }
   const short = w => w ? w.slice(0, 4) + '…' + w.slice(-4) : '';
@@ -56,7 +60,7 @@
   // ---------- sign in ----------
   async function signIn() {
     const p = provider();
-    if (!p) { window.open('https://phantom.com/download', '_blank', 'noopener'); return; }
+    if (!p) { if (isMobile) location.href = phantomBrowse(); else window.open('https://phantom.com/download', '_blank', 'noopener'); return; }
     const btn = $('signin-btn'); btn.disabled = true;
     try {
       const r = await p.connect();
@@ -65,16 +69,16 @@
       const signed = await p.signMessage(new TextEncoder().encode(n.message), 'utf8');
       const sig = btoa(String.fromCharCode(...signed.signature));
       const v = await api('/api/auth/verify', { method: 'POST', body: { wallet: w, message: n.message, signature: sig } });
-      token = v.token; wallet = v.wallet;
-      try { localStorage.setItem('cc_token', token); localStorage.setItem('cc_wallet', wallet); } catch (e) {}
+      token = v.token; wallet = v.wallet; login = null;
+      try { localStorage.setItem('cc_token', token); localStorage.setItem('cc_wallet', wallet); localStorage.removeItem('cc_login'); } catch (e) {}
       setHeader(); await loadCards();
     } catch (e) {
       toast(e.code === 4001 || /reject|cancel/i.test(e.message) ? 'Sign-in cancelled.' : e.message, 'err');
     } finally { btn.disabled = false; }
   }
   function signOut(expired) {
-    token = null; wallet = null;
-    try { localStorage.removeItem('cc_token'); localStorage.removeItem('cc_wallet'); } catch (e) {}
+    token = null; wallet = null; login = null;
+    try { localStorage.removeItem('cc_token'); localStorage.removeItem('cc_wallet'); localStorage.removeItem('cc_login'); } catch (e) {}
     setHeader(); show('v-signin');
     if (expired) toast('Your session ended. Sign in again.');
   }
@@ -88,7 +92,7 @@
       const total = cr.reduce((s, c) => s + c.amount_usd, 0);
       const refund = cr.some(c => c.status === 'refund_due');
       el.innerHTML = `<i class="ti ti-shield-check" aria-hidden="true"></i><div><b>${usd(total)} is held safely for you.</b><span>${refund
-        ? 'We\'re sending it back to your wallet. Message us on X if you have any questions.'
+        ? (login ? 'We\'ll contact you at ' + esc(login.value) + ' to return it. Message us on X if you have any questions.' : 'We\'re sending it back to your wallet. Message us on X if you have any questions.')
         : 'Your last card didn\'t go through, so we\'re making you a new one with this money. No need to pay again. It appears here by itself.'}</span></div>`;
       el.hidden = false;
       clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (!$('v-new').hidden || !$('v-dash').hidden || !$('v-card').hidden) loadCards(); }, 30000);
@@ -109,7 +113,8 @@
   // Empty dashboard: a signed-in customer sees exactly where everything will live before buying a card.
   function showDash() {
     show('v-dash');
-    $('d-wallet').textContent = wallet ? 'Wallet ' + short(wallet) : '';
+    $('d-signed').textContent = login ? (login.kind === 'phone' ? 'Signed in with your phone' : 'Signed in with your email') : 'Signed in with Phantom';
+    $('d-wallet').textContent = login ? login.value : (wallet ? 'Wallet ' + short(wallet) : '');
     if (!state.dashFee && window.CC && window.CC.api) {
       state.dashFee = true;
       fetch(window.CC.api + '/api/pricing').then(r => r.json()).then(p => { $('d-fee').textContent = 'One-time card fee ' + usd(p.card_issue_usd) + ', plus your starting balance. You see the full total before you pay.'; }).catch(() => {});
@@ -327,7 +332,7 @@
   // Pay from Phantom: optional Jupiter swap to exact USDC, then one small USDC transfer to the one-time payment address.
   async function payWithPhantom() {
     const p = state.payment, ph = provider();
-    if (!ph) { window.open('https://phantom.com/download', '_blank', 'noopener'); return; }
+    if (!ph) { if (isMobile) location.href = phantomBrowse(); else window.open('https://phantom.com/download', '_blank', 'noopener'); return; }
     if (!window.solanaWeb3) return toast('Still loading. Try again in a second.', 'err');
     const W = window.solanaWeb3, conn = new W.Connection(RPC, 'confirmed');
     const btn = $('p-phantom'); btn.disabled = true;
@@ -472,8 +477,57 @@
   }).catch(() => {});
 
   setHeader();
-  $('d-get').addEventListener('click', () => show('v-new'));
+  $('d-get').addEventListener('click', () => {
+    show('v-new');
+    if (login && login.kind === 'phone' && !$('n-phone').value) $('n-phone').value = login.value;
+    if (login && login.kind === 'email' && !$('n-email').value) $('n-email').value = login.value;
+  });
   $('n-back').addEventListener('click', () => showDash());
   document.querySelectorAll('.dlock').forEach(b => b.addEventListener('click', () => toast('Get your card first. Then this switches on.')));
+  // ---------- email / phone sign-in ----------
+  const auth = { kind: null, methods: { email: false, phone: false } };
+  if (isMobile && !provider()) $('signin-btn').querySelector('span').textContent = 'Open in the Phantom app';
+  api('/api/auth/methods').then(m => {
+    auth.methods = m;
+    ['email', 'phone'].forEach(k => { const b = $('a-' + k); b.querySelector('.soon').hidden = !!m[k]; b.classList.toggle('off', !m[k]); });
+  }).catch(() => {});
+  const openAuth = kind => {
+    if (!auth.methods[kind]) { toast((kind === 'email' ? 'Email' : 'Phone') + ' sign-in switches on very soon. Use Phantom for now.'); return; }
+    auth.kind = kind;
+    $('auth-opts').hidden = true; $('a-form').hidden = false; $('a-codewrap').hidden = true; $('a-err').textContent = ''; $('a-code').value = '';
+    $('a-lab').textContent = kind === 'email' ? 'Email' : 'Mobile number';
+    const v = $('a-val'); v.value = ''; v.type = kind === 'email' ? 'email' : 'tel';
+    v.placeholder = kind === 'email' ? 'you@example.com' : '+44 7911 123456';
+    v.autocomplete = kind === 'email' ? 'email' : 'tel'; v.inputMode = kind === 'email' ? 'email' : 'tel'; v.focus();
+    $('a-send').hidden = false;
+  };
+  const sendCode = async () => {
+    const b = $('a-send'), r = $('a-resend'); b.disabled = r.disabled = true; $('a-err').textContent = '';
+    try {
+      await api('/api/auth/code/send', { method: 'POST', body: { kind: auth.kind, value: $('a-val').value } });
+      $('a-codewrap').hidden = false; $('a-send').hidden = true; $('a-code').focus();
+      toast(auth.kind === 'email' ? 'Code sent. Check your inbox.' : 'Code sent by text.', 'ok');
+    } catch (e) { $('a-err').textContent = e.message; }
+    finally { b.disabled = false; setTimeout(() => { r.disabled = false; }, 30000); }
+  };
+  const verifyCode = async () => {
+    const b = $('a-verify'); b.disabled = true; $('a-err').textContent = '';
+    try {
+      const v = await api('/api/auth/code/verify', { method: 'POST', body: { kind: auth.kind, value: $('a-val').value, code: $('a-code').value } });
+      token = v.token; wallet = v.wallet; login = v.login;
+      try { localStorage.setItem('cc_token', token); localStorage.setItem('cc_wallet', wallet); localStorage.setItem('cc_login', JSON.stringify(login)); } catch (e) {}
+      $('a-form').hidden = true; $('auth-opts').hidden = false;
+      setHeader(); await loadCards();
+    } catch (e) { $('a-err').textContent = e.message; }
+    finally { b.disabled = false; }
+  };
+  $('a-email').addEventListener('click', () => openAuth('email'));
+  $('a-phone').addEventListener('click', () => openAuth('phone'));
+  $('a-form').addEventListener('submit', e => { e.preventDefault(); sendCode(); });
+  $('a-resend').addEventListener('click', sendCode);
+  $('a-verify').addEventListener('click', verifyCode);
+  $('a-code').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) verifyCode(); });
+  $('a-back').addEventListener('click', () => { $('a-form').hidden = true; $('auth-opts').hidden = false; });
+
   if (token) loadCards(); else show('v-signin');
 })();

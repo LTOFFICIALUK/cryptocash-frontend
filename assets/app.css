@@ -260,3 +260,19 @@ main:has(.appv){display:flex;flex-direction:column}
 .acard.ghostc .cf-bot small,.acard.ghostc .tag{color:var(--soft)}
 #v-signin .sub{max-width:460px}
 .acard .wm,.acard .tag,.acard .mk,.acard .num{position:static!important;left:auto;top:auto;right:auto;bottom:auto}
+
+/* sign-in options */
+.authbox{width:min(400px,100%);margin:30px auto 0}
+.auth-opts{display:flex;flex-direction:column;gap:10px}
+.aopt{width:100%;justify-content:center;height:52px}
+.aopt.btn.ghost{background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 6px 16px -12px rgba(12,13,16,.3)}
+.aopt.off{opacity:.6}
+.soon{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);background:rgba(12,13,16,.06);border-radius:6px;padding:2px 7px;margin-left:4px}
+.aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:12px;margin:4px 0}
+.aor:before,.aor:after{content:"";flex:1;height:1px;background:rgba(12,13,16,.1)}
+.authbox .note{margin-top:8px}
+.authform{text-align:left;padding:24px}
+.authform .lab:first-child{margin-top:0}
+.code6{font-family:var(--mono);font-size:26px;letter-spacing:.4em;text-align:center}
+.linkb{display:block;margin:12px auto 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.linkb:disabled{opacity:.4}
