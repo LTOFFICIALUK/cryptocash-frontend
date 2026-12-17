@@ -372,3 +372,4 @@ header nav .btn i{font-size:17px}
 .nk p{color:var(--muted);font-size:14px;margin-top:6px}
 @media (max-width:860px){.nk-grid{grid-template-columns:1fr 1fr}.nokyc{padding:48px 18px 20px;border-radius:30px}}
 @media (max-width:480px){.nk-grid{grid-template-columns:1fr}}
+.pill b{white-space:nowrap;flex:none}
