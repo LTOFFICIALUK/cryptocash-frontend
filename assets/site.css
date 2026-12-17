@@ -406,3 +406,14 @@ h3{font-weight:400;font-size:26px;letter-spacing:-.01em}
 .card,.card.tilt{--rx:0deg;--ry:0deg;transform:none;transition:none}
 .card .sheen{display:none}
 .card:before{display:none}
+.jup{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:9px 16px 9px 10px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--ink);background:rgba(9,10,9,.7);transition:border-color .2s}
+.jup:hover{border-color:rgba(var(--gold-rgb),.5)}
+.jup img{width:22px;height:22px}
+.route{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:44px auto 0;max-width:920px}
+.r-step{flex:1;background:rgba(9,10,9,.82);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center}
+.r-ic{width:48px;height:48px;margin:0 auto 16px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--gold);font-size:22px}
+.r-ic img{width:26px;height:auto}
+.r-step b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;letter-spacing:-.01em}
+.r-step small{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px;text-wrap:pretty}
+.r-arrow{align-self:center;color:var(--faint);font-size:20px}
+@media (max-width:760px){.route{flex-direction:column}.r-arrow{transform:rotate(90deg)}}

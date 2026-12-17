@@ -83,15 +83,17 @@
 
   <section class="sec" id="tokens">
     <div class="wrap">
-      <div class="eyebrow reveal"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Cash out anything</div>
-      <h2 class="reveal">Pull it all in<span class="dot">.</span></h2>
-      <p class="sub reveal">If Jupiter can route it to USDC, it can top up your card. Trending on Solana right now:</p>
-      <div class="tokens reveal" id="tokens-row">
-        <div class="tok"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="">SOL</div>
-        <div class="tok"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt="">USDC</div>
+      <div class="eyebrow reveal"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Supported assets</div>
+      <h2 class="reveal">Cash out any Solana asset<span class="dot">.</span></h2>
+      <p class="sub reveal">Top-ups are routed through Jupiter, Solana's leading swap aggregator. If an asset has a route to USDC, it can fund your card.</p>
+      <a class="jup reveal" href="https://jup.ag" target="_blank" rel="noopener"><img src="/assets/jupiter.svg" alt="">Supported by Jupiter</a>
+      <div class="route reveal">
+        <div class="r-step"><span class="r-ic"><i class="ti ti-wallet" aria-hidden="true"></i></span><b>Your assets</b><small>Tokens, tokenized stocks, gold and staked SOL in Phantom</small></div>
+        <i class="ti ti-arrow-right r-arrow" aria-hidden="true"></i>
+        <div class="r-step"><span class="r-ic"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt=""></span><b>USDC</b><small>Best route found by Jupiter, shown before you sign</small></div>
+        <i class="ti ti-arrow-right r-arrow" aria-hidden="true"></i>
+        <div class="r-step"><span class="r-ic"><img src="/assets/mark.svg" alt=""></span><b>Your card</b><small>Balance ready to spend online or by phone</small></div>
       </div>
-      <div class="chips reveal"><span>Memecoins</span><span>Tokenized stocks</span><span>ETFs</span><span>Gold</span><span>Staked SOL</span><span>Stablecoins</span></div>
-      <div class="swap reveal"><span>Any Solana asset</span><i class="ti ti-arrow-right" aria-hidden="true"></i><span>USDC</span><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Your card</span></div>
     </div>
   </section>
 
@@ -208,31 +210,6 @@
 
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
-<script>
-(async () => {
-  try {
-    const top = await fetch('https://api.dexscreener.com/token-boosts/top/v1').then(r => r.json());
-    const skip = new Set(['So11111111111111111111111111111111111111112', 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v']);
-    const addrs = [...new Set(top.filter(t => t.chainId === 'solana' && !skip.has(t.tokenAddress)).map(t => t.tokenAddress))].slice(0, 10);
-    if (!addrs.length) return;
-    const pairs = await fetch('https://api.dexscreener.com/tokens/v1/solana/' + addrs.join(',')).then(r => r.json());
-    const BAD = /hitler|nazi|n[i1]gg|kkk|rape|retard|jew|isis|terror|porn|cum|sex/i;
-    const seen = new Map();
-    for (const p of pairs) {
-      const a = p.baseToken && p.baseToken.address, img = p.info && p.info.imageUrl;
-      if (a && img && addrs.includes(a) && !seen.has(a) && !BAD.test((p.baseToken.symbol || '') + ' ' + (p.baseToken.name || ''))) seen.set(a, { sym: p.baseToken.symbol, img });
-    }
-    const row = document.getElementById('tokens-row');
-    [...seen.values()].slice(0, 8).forEach(t => {
-      const d = document.createElement('div'); d.className = 'tok';
-      const i = document.createElement('img'); i.src = t.img; i.alt = ''; i.loading = 'lazy';
-      i.onerror = () => d.remove();
-      d.append(i, document.createTextNode(t.sym));
-      row.append(d);
-    });
-  } catch (e) {}
-})();
-</script>
 <script>
 (async () => {
   const API = (window.CC && window.CC.api) || '';
