@@ -198,6 +198,29 @@
       </div>
     </div>
 
+
+    <div class="apanel loginsp" id="logins" hidden>
+      <h3><i class="ti ti-key" aria-hidden="true"></i>Ways to log in</h3>
+      <p class="muted">Add more ways to open this account. Each one gets you back to the same card and balance.</p>
+      <div id="lg-list"></div>
+      <div class="lg-add">
+        <button class="act" id="lg-phantom" type="button" hidden><i class="ti ti-ghost-2" aria-hidden="true"></i>Add Phantom</button>
+        <button class="act" id="lg-email" type="button" hidden><i class="ti ti-mail" aria-hidden="true"></i>Add email</button>
+        <button class="act" id="lg-phone" type="button" hidden><i class="ti ti-device-mobile" aria-hidden="true"></i>Add phone</button>
+      </div>
+      <form id="lg-form" class="lg-form" hidden novalidate>
+        <label class="lab" for="lg-val" id="lg-lab">Email</label>
+        <input class="aamt sm" id="lg-val">
+        <button class="btn full" id="lg-send" type="submit">Send code</button>
+        <div id="lg-codewrap" hidden>
+          <label class="lab" for="lg-code">6-digit code</label>
+          <input class="aamt code6" id="lg-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+          <button class="btn full" id="lg-verify" type="button">Verify and add</button>
+        </div>
+        <div class="msg err" id="lg-err" role="alert"></div>
+        <button class="btn ghost full" id="lg-cancel" type="button">Cancel</button>
+      </form>
+    </div>
   </section>
 </main>
 

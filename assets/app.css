@@ -281,3 +281,16 @@ main:has(.appv){display:flex;flex-direction:column}
 .doc-body a.btn i{font-size:18px}
 .doc-cta{padding:40px 32px}
 .doc-cta h2{font-size:clamp(28px,3vw,36px)}
+
+/* ways to log in */
+.loginsp{margin-top:20px;text-align:left}
+.lgrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.lgrow:first-child{margin-top:12px}
+.lgi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--bg);font-size:18px;color:var(--ink);flex:none}
+.lgrow div{flex:1;min-width:0}
+.lgrow b{display:block;font-weight:600;font-size:14px}
+.lgrow small{display:block;color:var(--muted);font-size:13px;word-break:break-all}
+.lgrow small.mono{font-family:var(--mono);font-size:12px}
+.lgnow{font-style:normal;font-size:11px;font-weight:600;color:var(--gold);background:rgba(var(--gold-rgb),.1);border-radius:6px;padding:3px 8px;flex:none}
+.lg-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lg-form{margin-top:14px;max-width:420px}

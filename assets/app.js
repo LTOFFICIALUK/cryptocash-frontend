@@ -18,7 +18,7 @@
   let login = null; try { login = JSON.parse(localStorage.getItem('cc_login') || 'null'); } catch (e) {}
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const phantomBrowse = () => 'https://phantom.app/ul/browse/' + encodeURIComponent(location.href) + '?ref=' + encodeURIComponent(location.origin);
-  const loginLabel = () => !login ? short(wallet) : login.kind === 'phone' ? '•••• ' + login.value.slice(-4) : (login.value.length > 22 ? login.value.slice(0, 8) + '…' + login.value.slice(login.value.indexOf('@')) : login.value);
+  const loginLabel = () => !login ? short(wallet) : login.kind === 'phantom' ? short(login.value) : login.kind === 'phone' ? '•••• ' + login.value.slice(-4) : (login.value.length > 22 ? login.value.slice(0, 8) + '…' + login.value.slice(login.value.indexOf('@')) : login.value);
   let state = { cards: [], card: null, payment: null, timers: {} };
 
   const provider = () => (window.phantom && window.phantom.solana && window.phantom.solana.isPhantom) ? window.phantom.solana : null;
@@ -45,6 +45,7 @@
   // ---------- views ----------
   function show(view) {
     ['v-signin', 'v-dash', 'v-new', 'v-pay', 'v-card'].forEach(v => $(v).hidden = v !== view);
+    const lp = $('logins'); lp.hidden = !(token && (view === 'v-dash' || view === 'v-card')); if (!lp.hidden) loadLogins();
     stopTimers();
     scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -69,8 +70,8 @@
       const signed = await p.signMessage(new TextEncoder().encode(n.message), 'utf8');
       const sig = btoa(String.fromCharCode(...signed.signature));
       const v = await api('/api/auth/verify', { method: 'POST', body: { wallet: w, message: n.message, signature: sig } });
-      token = v.token; wallet = v.wallet; login = null;
-      try { localStorage.setItem('cc_token', token); localStorage.setItem('cc_wallet', wallet); localStorage.removeItem('cc_login'); } catch (e) {}
+      token = v.token; wallet = v.wallet; login = v.login || null;
+      try { localStorage.setItem('cc_token', token); localStorage.setItem('cc_wallet', wallet); localStorage.setItem('cc_login', JSON.stringify(login)); } catch (e) {}
       setHeader(); await loadCards();
     } catch (e) {
       toast(e.code === 4001 || /reject|cancel/i.test(e.message) ? 'Sign-in cancelled.' : e.message, 'err');
@@ -92,7 +93,7 @@
       const total = cr.reduce((s, c) => s + c.amount_usd, 0);
       const refund = cr.some(c => c.status === 'refund_due');
       el.innerHTML = `<i class="ti ti-shield-check" aria-hidden="true"></i><div><b>${usd(total)} is held safely for you.</b><span>${refund
-        ? (login ? 'We\'ll contact you at ' + esc(login.value) + ' to return it. Message us on X if you have any questions.' : 'We\'re sending it back to your wallet. Message us on X if you have any questions.')
+        ? (login && login.kind !== 'phantom' ? 'We\'ll contact you at ' + esc(login.value) + ' to return it. Message us on X if you have any questions.' : 'We\'re sending it back to your wallet. Message us on X if you have any questions.')
         : 'Your last card didn\'t go through, so we\'re making you a new one with this money. No need to pay again. It appears here by itself.'}</span></div>`;
       el.hidden = false;
       clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (!$('v-new').hidden || !$('v-dash').hidden || !$('v-card').hidden) loadCards(); }, 30000);
@@ -113,8 +114,8 @@
   // Empty dashboard: a signed-in customer sees exactly where everything will live before buying a card.
   function showDash() {
     show('v-dash');
-    $('d-signed').textContent = login ? (login.kind === 'phone' ? 'Signed in with your phone' : 'Signed in with your email') : 'Signed in with Phantom';
-    $('d-wallet').textContent = login ? login.value : (wallet ? 'Wallet ' + short(wallet) : '');
+    $('d-signed').textContent = !login || login.kind === 'phantom' ? 'Signed in with Phantom' : login.kind === 'phone' ? 'Signed in with your phone' : 'Signed in with your email';
+    $('d-wallet').textContent = login ? login.value : (wallet || '');
     if (!state.dashFee && window.CC && window.CC.api) {
       state.dashFee = true;
       fetch(window.CC.api + '/api/pricing').then(r => r.json()).then(p => { $('d-fee').textContent = 'One-time card fee ' + usd(p.card_issue_usd) + ', plus your starting balance. You see the full total before you pay.'; }).catch(() => {});
@@ -530,6 +531,55 @@
   $('a-verify').addEventListener('click', verifyCode);
   $('a-code').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) verifyCode(); });
   $('a-back').addEventListener('click', () => { $('a-form').hidden = true; $('auth-opts').hidden = false; });
+
+  // ---------- ways to log in (linked logins) ----------
+  const LG = { kind: null };
+  const lgIcon = { phantom: 'ti-ghost-2', email: 'ti-mail', phone: 'ti-device-mobile' };
+  const lgName = { phantom: 'Phantom', email: 'Email', phone: 'Phone' };
+  async function loadLogins() {
+    try {
+      const r = await api('/api/auth/logins');
+      const have = new Set(r.logins.map(l => l.kind));
+      $('lg-list').innerHTML = r.logins.map(l => `<div class="lgrow"><span class="lgi"><i class="ti ${lgIcon[l.kind] || 'ti-key'}" aria-hidden="true"></i></span><div><b>${lgName[l.kind] || esc(l.kind)}</b><small class="${l.kind === 'phantom' ? 'mono' : ''}">${esc(l.value)}</small></div>${login && login.kind === l.kind && login.value === l.value ? '<em class="lgnow">This device</em>' : ''}</div>`).join('');
+      $('lg-phantom').hidden = have.has('phantom');
+      $('lg-email').hidden = have.has('email') || !r.methods.email;
+      $('lg-phone').hidden = have.has('phone') || !r.methods.phone;
+    } catch (e) {}
+  }
+  const lgOpen = kind => {
+    LG.kind = kind; $('lg-form').hidden = false; $('lg-codewrap').hidden = true; $('lg-send').hidden = false; $('lg-err').textContent = '';
+    $('lg-lab').textContent = kind === 'email' ? 'Email' : 'Mobile number';
+    const v = $('lg-val'); v.value = ''; v.type = kind === 'email' ? 'email' : 'tel'; v.placeholder = kind === 'email' ? 'you@example.com' : '+44 7911 123456'; v.focus();
+  };
+  $('lg-email').addEventListener('click', () => lgOpen('email'));
+  $('lg-phone').addEventListener('click', () => lgOpen('phone'));
+  $('lg-cancel').addEventListener('click', () => { $('lg-form').hidden = true; });
+  $('lg-form').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('lg-send'); b.disabled = true; $('lg-err').textContent = '';
+    try { await api('/api/auth/link/send', { method: 'POST', body: { kind: LG.kind, value: $('lg-val').value } }); $('lg-codewrap').hidden = false; b.hidden = true; $('lg-code').focus(); }
+    catch (er) { $('lg-err').textContent = er.message; } finally { b.disabled = false; }
+  });
+  const lgVerify = async () => {
+    const b = $('lg-verify'); b.disabled = true; $('lg-err').textContent = '';
+    try { await api('/api/auth/link/verify', { method: 'POST', body: { kind: LG.kind, value: $('lg-val').value, code: $('lg-code').value } }); $('lg-form').hidden = true; toast((LG.kind === 'email' ? 'Email' : 'Phone') + ' added. You can log in with it now.', 'ok'); loadLogins(); }
+    catch (er) { $('lg-err').textContent = er.message; } finally { b.disabled = false; }
+  };
+  $('lg-verify').addEventListener('click', lgVerify);
+  $('lg-code').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) lgVerify(); });
+  $('lg-phantom').addEventListener('click', async () => {
+    const p = provider();
+    if (!p) { if (isMobile) { toast('Opening the Phantom app. Log in there, then add Phantom.'); location.href = phantomBrowse(); } else window.open('https://phantom.com/download', '_blank', 'noopener'); return; }
+    const b = $('lg-phantom'); b.disabled = true;
+    try {
+      const r = await p.connect(); const w = r.publicKey.toString();
+      const n = await api('/api/auth/nonce', { method: 'POST', body: { wallet: w } });
+      const signed = await p.signMessage(new TextEncoder().encode(n.message), 'utf8');
+      const sig = btoa(String.fromCharCode(...signed.signature));
+      await api('/api/auth/link/phantom', { method: 'POST', body: { wallet: w, message: n.message, signature: sig } });
+      toast('Phantom added. You can log in with it now.', 'ok'); loadLogins();
+    } catch (er) { toast(er.code === 4001 || /reject|cancel/i.test(er.message) ? 'Cancelled.' : er.message, 'err'); }
+    finally { b.disabled = false; }
+  });
 
   if (token) loadCards(); else show('v-signin');
 })();
