@@ -52,7 +52,7 @@
 
   function setHeader() {
     const b = $('connect');
-    b.querySelector('span').textContent = token ? loginLabel() : 'Log in';
+    b.querySelector('span').textContent = token ? loginLabel() : 'Get started';
     $('signout').hidden = !token;
   }
   const short = w => w ? w.slice(0, 4) + '…' + w.slice(-4) : '';
