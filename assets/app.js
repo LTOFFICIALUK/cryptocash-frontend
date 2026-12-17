@@ -449,7 +449,7 @@
     if (c) { navigator.clipboard.writeText(c.dataset.copy).then(() => toast('Copied.', 'ok')).catch(() => {}); }
     if (!e.target.closest('#p-tokdd')) $('p-tokdd').classList.remove('open');
   });
-  $('connect').addEventListener('click', () => token ? null : signIn());
+  $('connect').addEventListener('click', () => { if (token) { loadCards(); return; } show('v-signin'); $('a-form').hidden = true; $('auth-opts').hidden = false; });
   $('signin-btn').addEventListener('click', signIn);
   $('signout').addEventListener('click', () => signOut(false));
   $('new-form').addEventListener('submit', startNewCard);
