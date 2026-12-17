@@ -441,3 +441,7 @@ body[data-v=b] .lv-b,body[data-v=c] .lv-c{display:block}
 .vsw{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:rgba(9,10,9,.92)}
 .vsw a{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
 .vsw a.on{background:var(--ink);color:#0a0a0a}
+.bar .link{flex:1 1 0;min-width:0}
+.bar .node{flex:none}
+@media (max-width:760px){.bar .link{flex:none;width:1px;min-width:1px;height:46px}}
+.vsw{top:auto;bottom:66px}
