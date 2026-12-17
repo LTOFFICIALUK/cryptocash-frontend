@@ -534,7 +534,7 @@
     if (login && login.kind === 'phone' && !$('n-phone').value) $('n-phone').value = login.value;
     if (login && login.kind === 'email' && !$('n-email').value) $('n-email').value = login.value;
   }));
-  try { if (window.CC && window.CC.x) $('help-x').href = window.CC.x; else $('help-x').href = '/faq'; } catch (e) {}
+  try { if (window.CC && window.CC.x) $('help-x').href = 'https://x.com/' + String(window.CC.x).replace(/^@/, ''); else $('help-x').href = '/faq'; } catch (e) {}
   $('p-phantom').addEventListener('click', payWithPhantom);
   $('p-back').addEventListener('click', () => { stopTimers(); state.card ? openCard(state.card.id) : loadCards(); });
   $('reveal').addEventListener('click', reveal);

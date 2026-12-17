@@ -2,5 +2,5 @@
 window.CC = {
   api: 'https://api.cryptocash.fun',
   ca: '',
-  x: 'https://x.com/ccashfun'
+  x: 'ccashfun'
 };
