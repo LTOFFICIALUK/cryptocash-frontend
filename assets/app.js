@@ -489,7 +489,9 @@
   if (isMobile && !provider()) $('signin-btn').querySelector('span').textContent = 'Open in the Phantom app';
   api('/api/auth/methods').then(m => {
     auth.methods = m;
-    ['email', 'phone'].forEach(k => { const b = $('a-' + k); b.querySelector('.soon').hidden = !!m[k]; b.classList.toggle('off', !m[k]); });
+    ['email', 'phone'].forEach(k => { $('a-' + k).hidden = !m[k]; });
+    const any = m.email || m.phone; document.querySelector('.aor').hidden = !any;
+    $('a-note').textContent = any ? 'Email and phone work on any device. Pay from Phantom, any Solana wallet or an exchange.' : 'Pay from Phantom, any Solana wallet or an exchange.';
   }).catch(() => {});
   const openAuth = kind => {
     if (!auth.methods[kind]) { toast((kind === 'email' ? 'Email' : 'Phone') + ' sign-in switches on very soon. Use Phantom for now.'); return; }
