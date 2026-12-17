@@ -17,12 +17,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/b.css">
 </head>
-<body>
-<canvas id="bg" aria-hidden="true"></canvas>
+<body class="d-b">
+<canvas id="bg2" aria-hidden="true"></canvas>
 
 <nav class="nav">
   <a href="/" class="wm" aria-label="CryptoCash home"><img src="/assets/mark.svg" alt="">cryptocash<b>.</b></a>
@@ -35,44 +36,60 @@
   </div>
 </nav>
 
-<main class="lay-b">
-  <section class="hero hb">
-    <a class="jup" href="https://jup.ag" target="_blank" rel="noopener"><img src="/assets/jupiter.svg" alt="">Supported by Jupiter</a>
-    <h1>Crypto in.<br><span class="g">Cash out.</span></h1>
-    <p class="sub">Turn anything you hold on Solana into a card you can spend online or with your phone.</p>
-    <div class="cta"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a><a href="#bento" class="btn ghost">How it works</a></div>
-    <div class="facts">
-      <div><i class="ti ti-id-badge-off" aria-hidden="true"></i>No ID</div>
-      <div><i class="ti ti-clock" aria-hidden="true"></i>Ready in about a minute</div>
-      <div><i class="ti ti-device-mobile" aria-hidden="true"></i>Apple Pay and Google Pay</div>
-      <div><i class="ti ti-ghost-2" aria-hidden="true"></i>Phantom</div>
+<main>
+
+  <section class="vb-hero">
+    <div class="vb-meta"><span>CRYPTOCASH / DEBIT</span><span>SOLANA MAINNET</span></div>
+    <h1><span class="l1">Crypto</span><span class="l2"><i class="ti ti-arrow-down-right"></i>Cash</span></h1>
+    <div class="vb-row">
+      <p class="sub">Top up a card with anything you hold on Solana. Spend it online or tap to pay.</p>
+      <div class="cta"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
     </div>
   </section>
 
-  <section class="sec" id="bento">
+  <div class="vb-band"><div class="vb-track"><span>No ID</span><i class="ti ti-asterisk"></i> <span>Ready in about a minute</span><i class="ti ti-asterisk"></i> <span>Apple Pay</span><i class="ti ti-asterisk"></i> <span>Google Pay</span><i class="ti ti-asterisk"></i> <span>Any Solana asset</span><i class="ti ti-asterisk"></i> <span>Supported by Jupiter</span><i class="ti ti-asterisk"></i> <span>Phantom</span><i class="ti ti-asterisk"></i><span>No ID</span><i class="ti ti-asterisk"></i> <span>Ready in about a minute</span><i class="ti ti-asterisk"></i> <span>Apple Pay</span><i class="ti ti-asterisk"></i> <span>Google Pay</span><i class="ti ti-asterisk"></i> <span>Any Solana asset</span><i class="ti ti-asterisk"></i> <span>Supported by Jupiter</span><i class="ti ti-asterisk"></i> <span>Phantom</span><i class="ti ti-asterisk"></i></div></div>
+
+  <section class="vb-slide" id="how"><div class="vb-slidetxt">Any asset in<span>.</span> Cash out<span>.</span> Any asset in<span>.</span></div></section>
+
+  <section class="sec vb-steps">
     <div class="wrap">
-      <div class="eyebrow reveal"><i class="ti ti-layout-grid" aria-hidden="true"></i>One card</div>
-      <h2 class="reveal">Everything in one place<span class="dot">.</span></h2>
-      <div class="bento reveal">
-        <div class="bx span2 bx-card"><div class="scene-flat"><div class="card"><span class="wm">cryptocash<b>.</b></span><img class="mk" src="/assets/mark.svg" alt=""><div class="chip"></div><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg><span class="tag">debit</span></div></div></div>
-        <div class="bx"><span class="r-ic"><i class="ti ti-ghost-2" aria-hidden="true"></i></span><b>Connect Phantom</b><small>Sign a free message. Your card is tied to your wallet.</small></div>
-        <div class="bx"><span class="r-ic"><img src="/assets/jupiter.svg" alt=""></span><b>Top up with any asset</b><small>Tokens, tokenized stocks, gold and staked SOL, routed to USDC by Jupiter.</small></div>
-        <div class="bx"><span class="r-ic"><i class="ti ti-credit-card-pay" aria-hidden="true"></i></span><b>Spend anywhere</b><small>Online checkouts, Apple Pay and Google Pay.</small></div>
-        <div class="bx span2"><span class="r-ic"><i class="ti ti-lock" aria-hidden="true"></i></span><b>Your tokens stay yours</b><small>Nothing leaves Phantom until you top up.</small></div>
-        <div class="bx span3 bx-fees">
-          <div><div class="v" id="f-card">&nbsp;</div><div class="k">New card, one time</div></div>
-          <div><div class="v" id="f-load">&nbsp;</div><div class="k">Per top-up</div></div>
-          <div><div class="v" id="f-min">&nbsp;</div><div class="k">Minimum top-up</div></div>
-          <a href="/fees" class="more">Full fee list <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-        </div>
+      <div class="vb-grid reveal">
+        <div class="vb-cell"><i class="ti ti-ghost-2"></i><h3>Connect</h3><p>Sign in with Phantom. One free signature.</p></div>
+        <div class="vb-cell"><i class="ti ti-arrows-exchange"></i><h3>Top up</h3><p>Pay with any asset. Jupiter routes it to USDC.</p></div>
+        <div class="vb-cell"><i class="ti ti-nfc"></i><h3>Spend</h3><p>Online checkouts, Apple Pay and Google Pay.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="assets">
+    <div class="wrap">
+      <h2 class="vb-h2 reveal">Everything<br>you hold.</h2>
+      <a class="jup reveal" href="https://jup.ag" target="_blank" rel="noopener"><img src="/assets/jupiter.svg" alt="">Supported by Jupiter</a>
+      <div class="vb-list reveal">
+        <div><span>Tokens</span><em>Any Solana token with a USDC route</em></div>
+        <div><span>Tokenized stocks</span><em>Stocks and ETFs issued on Solana</em></div>
+        <div><span>Gold</span><em>Gold-backed tokens</em></div>
+        <div><span>Staked SOL</span><em>Liquid staking tokens</em></div>
+        <div><span>Stablecoins</span><em>USDC directly, others swapped</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fees">
+    <div class="wrap">
+      <h2 class="vb-h2 reveal">Fees, upfront.</h2>
+      <div class="vb-fees reveal">
+        <div><div class="v" id="f-card">&nbsp;</div><div class="k">New card, one time</div></div>
+        <div><div class="v" id="f-load">&nbsp;</div><div class="k">Per top-up</div></div>
+        <div><div class="v" id="f-min">&nbsp;</div><div class="k">Minimum top-up</div></div>
+      </div>
+      <div class="note reveal"><a href="/fees">Full fee list</a></div>
     </div>
   </section>
 
   <section class="sec" id="feed">
     <div class="wrap">
-      <div class="eyebrow reveal"><i class="ti ti-activity" aria-hidden="true"></i>Live</div>
-      <h2 class="reveal">Everything turning into spend<span class="dot">.</span></h2>
+      <h2 class="vb-h2 reveal">Live.</h2>
       <div class="reveal"><div class="feed"><div class="head"><span class="livetag">Top-ups</span><span>Solana mainnet</span></div><div id="feed-rows"></div><div class="empty" id="feed-empty"><i class="ti ti-sparkles" aria-hidden="true"></i><h4>First top-ups land here</h4><p>Every top-up shows live, with the amount.</p></div></div></div>
     </div>
   </section>
@@ -92,11 +109,12 @@
     </div>
   </section>
 
-  <section class="sec final">
-    <h2 class="reveal">Get your card<span class="dot">.</span></h2>
-    <p class="sub reveal">Connect Phantom and you're in.</p>
-    <div class="cta reveal"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+
+  <section class="vb-cta">
+    <h2>Get your<br>card.</h2>
+    <a href="/app" class="btn">Connect Phantom <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
   </section>
+
 </main>
 
 <footer class="foot">
@@ -111,6 +129,7 @@
 
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
+<script src="/assets/b.js"></script>
 <script>
 (async () => {
   const API = (window.CC && window.CC.api) || '';

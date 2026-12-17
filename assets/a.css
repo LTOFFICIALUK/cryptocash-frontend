@@ -1,0 +1,40 @@
+
+.d-a .va-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 24px 90px;position:relative}
+.d-a .va-hero h1{font-size:clamp(68px,12vw,180px);line-height:.88;letter-spacing:-.03em;margin:28px 0 10px}
+.d-a .va-hero h1 .g{color:var(--gold)}
+.d-a .jup{margin-top:0}
+.va-scrollhint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.va-scrollhint span{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:vadrop 2.2s ease-in-out infinite}
+@keyframes vadrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.va-story{height:340vh;position:relative}
+.va-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 80px;gap:34px}
+.va-steps{position:relative;height:150px;width:min(720px,92vw)}
+.va-step{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.va-step.on{opacity:1;transform:none}
+.va-step .k{font-size:13px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.va-step h2{font-size:clamp(40px,5.4vw,72px);margin-top:10px}
+.va-step p{color:var(--muted);font-size:16px;margin-top:10px}
+.va-cardwrap{position:relative}
+.d-a .va-card{width:min(440px,84vw);transform:none}
+.va-bal{position:absolute;left:7.5%;bottom:24%;text-align:left}
+.va-bal small{display:block;font-size:11px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+.va-bal span{font-family:var(--disp);font-size:clamp(30px,3.4vw,42px)}
+.va-badge{position:absolute;right:7.5%;bottom:11%;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gold);border:1px solid rgba(var(--gold-rgb),.35);border-radius:999px;padding:5px 10px;background:#0b0c0b}
+.d-a .va-card .tag{display:none}
+.va-tokens{position:absolute;left:50%;top:-70px;transform:translateX(-50%);display:flex;gap:14px}
+.va-tokens img{width:38px;height:38px;border-radius:50%;opacity:0;transform:translateY(-14px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.va-story[data-s="1"] .va-tokens img{opacity:1;transform:none}
+.va-story[data-s="1"] .va-tokens img:nth-child(2){transition-delay:.08s}.va-story[data-s="1"] .va-tokens img:nth-child(3){transition-delay:.16s}
+.va-prog{display:flex;gap:8px}
+.va-prog span{width:26px;height:3px;border-radius:2px;background:var(--line2);transition:background .3s}
+.va-prog span.on{background:var(--gold)}
+.va-big{font-size:clamp(44px,6.6vw,96px)!important;line-height:.98}
+.va-big .g{color:var(--gold)}
+.va-kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:46px auto 10px;max-width:860px}
+.va-kinds div{display:flex;align-items:center;gap:10px;padding:16px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(9,10,9,.82);font-size:16px}
+.va-kinds i{color:var(--gold);font-size:20px}
+.va-fees{display:flex;justify-content:center;gap:clamp(30px,8vw,120px);flex-wrap:wrap;margin-top:50px}
+.va-fees .v{font-family:var(--disp);font-size:clamp(60px,8vw,120px);line-height:1}
+.va-fees .k{color:var(--faint);font-size:14px;margin-top:10px}
+.va-final{display:flex;flex-direction:column;align-items:center;gap:34px;padding-bottom:150px}
+@media (max-width:640px){.va-steps{height:180px}.va-story{height:300vh}}

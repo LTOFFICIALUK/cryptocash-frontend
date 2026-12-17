@@ -1,0 +1,40 @@
+
+.d-c{--bg:#06070a;--ink:#eef1f7;--gold:#a9c4ff;--gold-rgb:169,196,255;--muted:#9aa1b0;--faint:#8b92a1;--line:#1a1d24;--line2:#272b35;--font:'Onest',system-ui,sans-serif;--disp:'Unbounded',sans-serif;background:var(--bg)}
+.d-c #bg3{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.d-c h1,.d-c h2,.d-c h3,.d-c .stats .v{font-family:var(--disp);font-weight:500;letter-spacing:-.04em}
+.d-c .wm{font-family:var(--disp);font-weight:500;letter-spacing:-.05em;font-size:21px}
+.d-c h2{font-size:clamp(32px,4.4vw,58px)}
+.d-c .btn{border-radius:999px;background:linear-gradient(180deg,#fff,#cfd6e4);color:#0a0c12}
+.d-c .btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line2);backdrop-filter:blur(10px)}
+.d-c .pill,.d-c .jup{border-radius:999px}
+.vc-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 24px 60px;position:relative}
+.vc-hero h1{font-size:clamp(52px,9vw,140px);line-height:.92;margin-bottom:8px}
+.vc-hero h1 .g,.d-c h2 .dot{background:linear-gradient(180deg,#e9f0ff,#8fb0ff 60%,#6d86c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vc-cardzone{margin-top:70px;position:relative;will-change:transform}
+.d-c .vc-card{width:min(500px,86vw);transform:perspective(1400px) rotateX(18deg);border-radius:26px;
+  background:linear-gradient(135deg,#e7ebf3 0%,#a9b1c2 22%,#f4f6fa 38%,#8d95a8 58%,#d9dee8 78%,#9aa2b4 100%);border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 60px 90px -30px rgba(0,0,0,.9)}
+.d-c .vc-card .wm{color:#11131a}.d-c .vc-card .wm b{color:#3b5bb5}
+.d-c .vc-card .nfc{color:#11131a}.d-c .vc-card .tag{color:#4a5060}
+.d-c .vc-card .mk{filter:invert(1) brightness(.2)}
+.vc-shadow{position:absolute;left:12%;right:12%;bottom:-40px;height:40px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.7),transparent);filter:blur(8px)}
+.vc-stackwrap{padding-bottom:40px}
+.vc-stack{max-width:820px;margin:50px auto 0;padding:0 24px}
+.vc-panel{position:sticky;top:120px;display:flex;align-items:center;gap:26px;text-align:left;margin-bottom:40vh;padding:38px 36px;border-radius:28px;
+  background:linear-gradient(160deg,rgba(32,36,48,.92),rgba(14,16,22,.96));border:1px solid rgba(255,255,255,.08);box-shadow:0 -30px 60px -30px rgba(0,0,0,.9);backdrop-filter:blur(14px)}
+.vc-panel:nth-child(2){top:150px}.vc-panel:nth-child(3){top:180px;margin-bottom:10vh}
+.vc-ic{flex:0 0 76px;height:76px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(160deg,#2b3142,#151821);border:1px solid rgba(255,255,255,.1);font-size:34px;color:var(--gold)}
+.vc-ic img{width:38px;height:38px}
+.vc-panel h3{font-size:clamp(22px,2.6vw,32px)}
+.vc-panel p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:8px;max-width:52ch}
+.vc-glass{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px}
+.vc-glass div{display:flex;flex-direction:column;align-items:center;gap:14px;width:160px;padding:28px 12px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);transition:transform .3s,border-color .3s}
+.vc-glass div:hover{transform:translateY(-4px);border-color:rgba(var(--gold-rgb),.4)}
+.vc-glass i{font-size:28px;color:var(--gold)}
+.vc-glass b{font-weight:500;font-size:15px}
+.vc-fees{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.vc-fees>div{padding:36px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08)}
+.vc-fees .v{font-family:var(--disp);font-weight:500;font-size:clamp(34px,4.4vw,58px);letter-spacing:-.04em}
+.vc-fees .k{color:var(--faint);font-size:14px;margin-top:8px}
+.d-c .feed{border-radius:24px}
+@media (max-width:760px){.vc-panel{flex-direction:column;text-align:center;padding:30px 22px}.vc-fees{grid-template-columns:1fr}.vc-glass div{width:46%}}

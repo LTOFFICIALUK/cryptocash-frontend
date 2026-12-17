@@ -17,12 +17,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/c.css">
 </head>
-<body>
-<canvas id="bg" aria-hidden="true"></canvas>
+<body class="d-c">
+<canvas id="bg3" aria-hidden="true"></canvas>
 
 <nav class="nav">
   <a href="/" class="wm" aria-label="CryptoCash home"><img src="/assets/mark.svg" alt="">cryptocash<b>.</b></a>
@@ -35,31 +36,34 @@
   </div>
 </nav>
 
-<main class="lay-c">
-  <section class="hero hc">
-    <h1>Your crypto, <span class="g">as a card.</span></h1>
-    <p class="sub">Top up from Phantom with any Solana asset. Spend it online or tap to pay.</p>
-    <div class="cta"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
-    <div class="panel">
-      <div class="p-head"><span>Top up</span><span class="p-card">cryptocash<b>.</b> debit</span></div>
-      <div class="p-row"><span class="p-l">Amount</span><span class="p-v p-amt" id="c-amt">$100.00</span></div>
-      <div class="p-row"><span class="p-l">Pay with</span><span class="p-tok"><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="">SOL<i class="ti ti-chevron-down" aria-hidden="true"></i></span></div>
-      <div class="p-route"><img src="/assets/jupiter.svg" alt=""><span>Routed to</span><img src="https://cdn.jsdelivr.net/gh/solana-labs/token-list@main/assets/mainnet/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/logo.png" alt=""><span>USDC by Jupiter</span></div>
-      <div class="p-row tot"><span class="p-l">You pay</span><span class="p-v" id="c-tot">&nbsp;</span></div>
-      <a href="/app" class="btn wide">Continue in the app <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-    </div>
-    <p class="note">Example top-up. Your exact total shows before you sign.</p>
+<main>
+
+  <section class="vc-hero">
+    <h1>Spend your<br><span class="g">crypto.</span></h1>
+    <p class="sub">A card you top up from Phantom with any Solana asset. Online, Apple Pay and Google Pay.</p>
+    <div class="cta"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a><a href="#how" class="btn ghost">How it works</a></div>
+    <div class="vc-cardzone" id="vc-cz"><div class="card vc-card"><span class="wm">cryptocash<b>.</b></span><img class="mk" src="/assets/mark.svg" alt=""><div class="chip"></div><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg><span class="tag">debit</span></div><div class="vc-shadow"></div></div>
   </section>
 
-  <section class="sec" id="how">
+  <section class="sec vc-stackwrap" id="how">
     <div class="wrap">
-      <div class="eyebrow reveal"><i class="ti ti-route" aria-hidden="true"></i>How it works</div>
-      <h2 class="reveal">From wallet to checkout<span class="dot">.</span></h2>
-      <div class="line reveal">
-        <div class="st"><span class="r-ic"><i class="ti ti-ghost-2" aria-hidden="true"></i></span><b>Connect Phantom</b><small>Sign in with your wallet. No password, no ID.</small></div>
-        <div class="st"><span class="r-ic"><i class="ti ti-device-mobile-message" aria-hidden="true"></i></span><b>Add your number</b><small>Your card is registered to your phone in about a minute.</small></div>
-        <div class="st"><span class="r-ic"><img src="/assets/jupiter.svg" alt=""></span><b>Top up</b><small>Pay with any asset Jupiter can route to USDC.</small></div>
-        <div class="st"><span class="r-ic"><i class="ti ti-nfc" aria-hidden="true"></i></span><b>Spend</b><small>Online, or add it to Apple Pay or Google Pay.</small></div>
+      <div class="eyebrow"><i class="ti ti-route" aria-hidden="true"></i>How it works</div>
+      <h2>Three steps<span class="dot">.</span></h2>
+    </div>
+    <div class="vc-stack">
+      <div class="vc-panel"><div class="vc-ic"><i class="ti ti-ghost-2"></i></div><div><h3>Connect Phantom</h3><p>Sign one free message. Your card is tied to your wallet and your phone number. No ID.</p></div></div>
+      <div class="vc-panel"><div class="vc-ic"><img src="/assets/jupiter.svg" alt=""></div><div><h3>Top up with anything</h3><p>Tokens, tokenized stocks, gold or staked SOL. Jupiter routes it to USDC and you see the total before you sign.</p></div></div>
+      <div class="vc-panel"><div class="vc-ic"><i class="ti ti-nfc"></i></div><div><h3>Tap to pay</h3><p>Add the card to Apple Pay or Google Pay, or use it at any online checkout.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="assets">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Supported assets</div>
+      <h2 class="reveal">Cash out any Solana asset<span class="dot">.</span></h2>
+      <a class="jup reveal" href="https://jup.ag" target="_blank" rel="noopener"><img src="/assets/jupiter.svg" alt="">Supported by Jupiter</a>
+      <div class="vc-glass reveal">
+        <div><i class="ti ti-coins"></i><b>Tokens</b></div><div><i class="ti ti-chart-candle"></i><b>Tokenized stocks</b></div><div><i class="ti ti-diamond"></i><b>Gold</b></div><div><i class="ti ti-stack-2"></i><b>Staked SOL</b></div><div><i class="ti ti-currency-dollar"></i><b>Stablecoins</b></div>
       </div>
     </div>
   </section>
@@ -67,14 +71,21 @@
   <section class="sec" id="fees">
     <div class="wrap">
       <div class="eyebrow reveal"><i class="ti ti-receipt" aria-hidden="true"></i>Fees</div>
-      <h2 class="reveal">Simple fees, shown upfront<span class="dot">.</span></h2>
-      <div class="ftable reveal">
-        <div><span>New card, one time</span><b id="f-card">&nbsp;</b></div>
-        <div><span>Per top-up</span><b id="f-load">&nbsp;</b></div>
-        <div><span>Minimum top-up</span><b id="f-min">&nbsp;</b></div>
-        <div><span>Spending limits</span><b>$10,000 per payment, $300,000 a month</b></div>
+      <h2 class="reveal">Simple, and shown first<span class="dot">.</span></h2>
+      <div class="vc-fees reveal">
+        <div><div class="v" id="f-card">&nbsp;</div><div class="k">New card, one time</div></div>
+        <div><div class="v" id="f-load">&nbsp;</div><div class="k">Per top-up</div></div>
+        <div><div class="v" id="f-min">&nbsp;</div><div class="k">Minimum top-up</div></div>
       </div>
       <div class="note reveal"><a href="/fees">Full fee list</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="feed">
+    <div class="wrap">
+      <div class="eyebrow reveal"><i class="ti ti-activity" aria-hidden="true"></i>Live</div>
+      <h2 class="reveal">Top-ups, as they land<span class="dot">.</span></h2>
+      <div class="reveal"><div class="feed"><div class="head"><span class="livetag">Top-ups</span><span>Solana mainnet</span></div><div id="feed-rows"></div><div class="empty" id="feed-empty"><i class="ti ti-sparkles" aria-hidden="true"></i><h4>First top-ups land here</h4><p>Every top-up shows live, with the amount.</p></div></div></div>
     </div>
   </section>
 
@@ -93,11 +104,13 @@
     </div>
   </section>
 
+
   <section class="sec final">
     <h2 class="reveal">Get your card<span class="dot">.</span></h2>
     <p class="sub reveal">Connect Phantom and you're in.</p>
     <div class="cta reveal"><a href="/app" class="btn">Get your card <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
   </section>
+
 </main>
 
 <footer class="foot">
@@ -112,6 +125,7 @@
 
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
+<script src="/assets/c.js"></script>
 <script>
 (async () => {
   const API = (window.CC && window.CC.api) || '';
@@ -143,9 +157,6 @@
   };
   load(); setInterval(load, 30000);
 })();
-</script>
-<script>
-(async () => { try { const p = await fetch(window.CC.api + '/api/pricing').then(r => r.json()); const e = (p.examples || []).find(x => x.amount_usd === 100); const el = document.getElementById('c-tot'); if (e && el) el.textContent = '$' + e.you_pay_usd.toFixed(2); } catch (e) {} })();
 </script>
 </body>
 </html>
