@@ -1,39 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docs | CryptoCash</title>
-<meta name="description" content="How to get, top up and use your CryptoCash card, with Apple Pay, Google Pay and verification codes.">
-<meta name="theme-color" content="#050605">
-<meta property="og:title" content="CryptoCash | Crypto in. Cash out">
-<meta property="og:description" content="Top up with any Solana token. Spend like cash.">
-<meta property="og:image" content="https://cryptocash.fun/og-cryptocash-v3.png">
+<meta name="description" content="How to get, top up and use your CryptoCash card.">
+<meta name="theme-color" content="#F3F3F1">
+<meta property="og:title" content="Docs | CryptoCash">
+<meta property="og:description" content="How to get, top up and use your CryptoCash card.">
+<meta property="og:image" content="https://cryptocash.fun/og-cryptocash-v4.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cryptocash.fun/og-cryptocash-v3.png">
-<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="twitter:image" content="https://cryptocash.fun/og-cryptocash-v4.png">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/cc.css">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-
-<nav class="nav">
-  <a href="/" class="wm" aria-label="CryptoCash home"><img src="/assets/mark.svg" alt="">cryptocash<b>.</b></a>
-  <div class="links">
-    <a href="/#how" class="hide-m">How it works</a>
-    <a href="/fees" class="hide-m">Fees</a>
-    <a href="/docs" class="hide-m">Docs</a>
-    <a href="/whitepaper" class="hide-m">Whitepaper</a>
-    <a href="/app" class="pill">Get your card</a>
-  </div>
-</nav>
-
+<canvas id="light" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header>
+  <nav aria-label="Main">
+    <a href="/" class="brand" aria-label="CryptoCash home"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</a>
+    <a href="/how-it-works" class="link">How it works</a><a href="/fees" class="link">Fees</a><a href="/faq" class="link">FAQ</a><a href="/docs" class="link on">Docs</a>
+    <a href="/app" class="btn">Get your card</a>
+  </nav>
+</header>
 <main>
   <div class="doc">
     <nav class="doc-nav" aria-label="Docs sections">
@@ -165,25 +162,15 @@
   </div>
 </main>
 
-<footer class="foot">
-  <a id="xlink" target="_blank" rel="noopener"><i class="ti ti-brand-x" aria-hidden="true"></i><span>X</span></a>
-  <span class="ca" id="ca"></span>
-  <a href="/fees" class="hide-m">Fees</a>
-  <a href="/docs" class="hide-m">Docs</a>
-  <a href="/whitepaper" class="hide-m">Whitepaper</a>
-  <a href="/terms" class="hide-m">Terms</a>
-  <a href="/privacy" class="hide-m">Privacy</a>
+<footer>
+  <div class="fnav"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/fees">Fees</a><a href="/faq">FAQ</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/app">Your card</a></div>
+  <div class="frow">
+    <span class="brand"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</span>
+    <a id="xlink" class="xlink" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg><span>X</span></a>
+    <span class="ca" id="ca"></span>
+  </div>
 </footer>
-
 <script src="/assets/config.js"></script>
-<script src="/assets/site.js"></script>
-<script>
-(async () => { const API = (window.CC && window.CC.api) || ''; if (!API) return;
-  try { const p = await fetch(API + '/api/pricing').then(r => r.json()); const u = n => '$' + Number(n).toFixed(2);
-    [['wp-card','d-card']].flat().forEach(id => { const e = document.getElementById(id); if (e) e.textContent = u(p.card_issue_usd) + ' one time'; });
-    ['wp-load','d-load'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = 'Amount + ' + p.topup_fee_percent + '%'; });
-  } catch (e) {} })();
-</script>
-
+<script src="/assets/cc.js"></script>
 </body>
 </html>
