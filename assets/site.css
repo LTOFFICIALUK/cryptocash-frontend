@@ -499,3 +499,4 @@ body[data-v=b] .lv-b,body[data-v=c] .lv-c{display:block}
 .bx.bx-card{background:transparent;border-color:transparent}
 .p-row{border:0;background:rgba(241,234,219,.035)}
 .p-row.tot{border:0}
+.foot{color:var(--muted)}
