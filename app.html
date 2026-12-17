@@ -28,7 +28,7 @@
   <nav aria-label="Main">
     <a href="/" class="brand" aria-label="CryptoCash home"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</a>
     <a href="/how-it-works" class="link">How it works</a><a href="/fees" class="link">Fees</a><a href="/faq" class="link">FAQ</a><a href="/docs" class="link">Docs</a>
-    <button type="button" class="btn" id="connect"><i class="ti ti-ghost-2" aria-hidden="true"></i><span>Connect Phantom</span></button><button type="button" class="nb-out" id="signout" hidden aria-label="Sign out"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    <button type="button" class="btn" id="connect"><i class="ti ti-ghost-2" aria-hidden="true"></i><span>Log in</span></button><button type="button" class="nb-out" id="signout" hidden aria-label="Sign out"><i class="ti ti-logout" aria-hidden="true"></i></button>
   </nav>
 </header>
 <main>
@@ -37,10 +37,46 @@
 
     <div id="v-signin" hidden>
       <div class="ascene" style="margin:10px 0 44px"><div class="acard"><span class="wm">cryptocash<b>.</b></span><img class="mk" src="/assets/mark.svg" alt=""><div class="chip"></div><span class="tag">debit</span><div class="sheen"></div></div></div>
-      <div class="eyebrow"><i class="ti ti-credit-card" aria-hidden="true"></i>Your card</div>
-      <h1>Sign in to get your card<span class="dot">.</span></h1>
-      <p class="sub">Connect Phantom and sign a message. No password, and signing is free.</p>
-      <div class="acta"><button class="btn" id="signin-btn"><i class="ti ti-ghost-2" aria-hidden="true"></i> Sign in with Phantom</button></div>
+      <div class="eyebrow"><i class="ti ti-user" aria-hidden="true"></i>Your account</div>
+      <h1>Sign up or log in<span class="dot">.</span></h1>
+      <p class="sub">Your account is your Phantom wallet. Sign a free message to open your dashboard. No password and no KYC.</p>
+      <div class="acta"><button class="btn" id="signin-btn"><i class="ti ti-ghost-2" aria-hidden="true"></i> Continue with Phantom</button></div>
+    </div>
+
+
+    <div id="v-dash" hidden>
+      <div class="eyebrow"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Your dashboard</div>
+      <h1>Welcome in<span class="dot">.</span></h1>
+      <p class="sub">This is your dashboard. Your card, balance, codes and payments all live here. Get your card to switch it on. No KYC.</p>
+      <div class="ascene" style="margin:34px 0 26px"><div class="acard ghostc"><span class="wm">cryptocash<b>.</b></span><img class="mk" src="/assets/mark.svg" alt=""><div class="chip"></div><span class="num">Your card appears here</span><span class="tag">debit</span></div></div>
+      <div class="balbig"><span>$0.00</span><small>Balance</small></div>
+      <div class="acta"><button class="btn" id="d-get" type="button"><i class="ti ti-credit-card" aria-hidden="true"></i> Get your card</button></div>
+      <p class="note" id="d-fee">You see the full total before you pay.</p>
+      <div class="actions">
+        <button class="act dlock" type="button"><i class="ti ti-eye" aria-hidden="true"></i>Show card details</button>
+        <button class="act dlock" type="button"><i class="ti ti-device-mobile" aria-hidden="true"></i>Add to Apple Pay / Google Pay</button>
+        <button class="act dlock" type="button"><i class="ti ti-snowflake" aria-hidden="true"></i>Freeze card<span class="toggle"></span></button>
+      </div>
+      <div class="app-grid">
+        <div class="apanel">
+          <h3><i class="ti ti-list-check" aria-hidden="true"></i>Your progress</h3>
+          <ol class="asteps">
+            <li class="done"><span class="ic"><i class="ti ti-check" aria-hidden="true"></i></span><div><b>Signed in with Phantom</b><small id="d-wallet"></small></div></li>
+            <li class="now"><span class="ic"><i class="ti ti-credit-card" aria-hidden="true"></i></span><div><b>Get your card</b><small>Add your mobile number and a starting balance</small></div></li>
+            <li class="todo"><span class="ic"><i class="ti ti-arrow-down-circle" aria-hidden="true"></i></span><div><b>Top up any time</b><small>With USDC, SOL or any token Jupiter can route</small></div></li>
+            <li class="todo"><span class="ic"><i class="ti ti-nfc" aria-hidden="true"></i></span><div><b>Spend</b><small>Online, Apple Pay and Google Pay</small></div></li>
+          </ol>
+        </div>
+        <div class="apanel">
+          <h3><i class="ti ti-shield-lock" aria-hidden="true"></i>Verification codes</h3>
+          <p class="muted">Online shops sometimes ask for a one-time code. Once you have your card, they land here.</p>
+          <div class="dempty"><i class="ti ti-message-2-code" aria-hidden="true"></i><span>No codes yet</span></div>
+        </div>
+      </div>
+      <div class="apanel" style="margin-top:20px;text-align:left">
+        <h3><i class="ti ti-list-details" aria-hidden="true"></i>Transactions</h3>
+        <div class="dempty"><i class="ti ti-receipt" aria-hidden="true"></i><span>Your top-ups and payments show here</span></div>
+      </div>
     </div>
 
     <div id="v-new" hidden>
@@ -58,6 +94,7 @@
         <div class="note left" id="n-price">Minimum $10. Your exact total shows before you pay.</div>
         <button class="btn full" id="n-go" type="submit">Continue to payment <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
         <div class="msg err" id="n-err" role="alert"></div>
+        <button class="btn ghost full" id="n-back" type="button">Back to dashboard</button>
       </form>
     </div>
 
@@ -151,7 +188,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
-  <div class="fnav"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/fees">Fees</a><a href="/faq">FAQ</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/app">Your card</a></div>
+  <div class="fnav"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/fees">Fees</a><a href="/faq">FAQ</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/app">Log in</a></div>
   <div class="frow">
     <span class="brand"><span class="logo" aria-hidden="true"><img src="/assets/mark.svg" alt=""></span>cryptocash</span>
     <a id="xlink" class="xlink" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg><span>X</span></a>

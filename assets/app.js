@@ -40,7 +40,7 @@
 
   // ---------- views ----------
   function show(view) {
-    ['v-signin', 'v-new', 'v-pay', 'v-card'].forEach(v => $(v).hidden = v !== view);
+    ['v-signin', 'v-dash', 'v-new', 'v-pay', 'v-card'].forEach(v => $(v).hidden = v !== view);
     stopTimers();
     scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -48,7 +48,7 @@
 
   function setHeader() {
     const b = $('connect');
-    b.querySelector('span').textContent = token ? short(wallet) : 'Connect Phantom';
+    b.querySelector('span').textContent = token ? short(wallet) : 'Log in';
     $('signout').hidden = !token;
   }
   const short = w => w ? w.slice(0, 4) + '…' + w.slice(-4) : '';
@@ -91,7 +91,7 @@
         ? 'We\'re sending it back to your wallet. Message us on X if you have any questions.'
         : 'Your last card didn\'t go through, so we\'re making you a new one with this money. No need to pay again. It appears here by itself.'}</span></div>`;
       el.hidden = false;
-      clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (!$('v-new').hidden || !$('v-card').hidden) loadCards(); }, 30000);
+      clearTimeout(state.timers.credit); state.timers.credit = setTimeout(() => { loadCredits(); if (!$('v-new').hidden || !$('v-dash').hidden || !$('v-card').hidden) loadCards(); }, 30000);
     } catch (e) {}
   }
 
@@ -101,9 +101,19 @@
       const r = await api('/api/cards');
       state.cards = r.cards || [];
       if (r.pending_payment_id && !state.cards.length) { await openPayment(r.pending_payment_id); return; }
-      if (!state.cards.length) { show('v-new'); return; }
+      if (!state.cards.length) { showDash(); return; }
       await openCard(state.cards[0].id);
-    } catch (e) { if (e.status !== 401) { toast(e.message, 'err'); show('v-new'); } }
+    } catch (e) { if (e.status !== 401) { toast(e.message, 'err'); showDash(); } }
+  }
+
+  // Empty dashboard: a signed-in customer sees exactly where everything will live before buying a card.
+  function showDash() {
+    show('v-dash');
+    $('d-wallet').textContent = wallet ? 'Wallet ' + short(wallet) : '';
+    if (!state.dashFee && window.CC && window.CC.api) {
+      state.dashFee = true;
+      fetch(window.CC.api + '/api/pricing').then(r => r.json()).then(p => { $('d-fee').textContent = 'One-time card fee ' + usd(p.card_issue_usd) + ', plus your starting balance. You see the full total before you pay.'; }).catch(() => {});
+    }
   }
 
   function cardFace(c) {
@@ -466,5 +476,8 @@
   }).catch(() => {});
 
   setHeader();
+  $('d-get').addEventListener('click', () => show('v-new'));
+  $('n-back').addEventListener('click', () => showDash());
+  document.querySelectorAll('.dlock').forEach(b => b.addEventListener('click', () => toast('Get your card first. Then this switches on.')));
   if (token) loadCards(); else show('v-signin');
 })();

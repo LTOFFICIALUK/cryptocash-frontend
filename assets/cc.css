@@ -405,3 +405,6 @@ header nav .btn i{font-size:17px}
 .c1{background-color:#B8E0C9}.c2{background-color:#F4B9A3}.c3{background-color:#CFC6F4}.c4{background-color:#F3E2A0}
 .c1 .pan,.c2 .pan,.c3 .pan,.c4 .pan{opacity:.55}
 .fcard .cmk{width:30px}
+
+.nlog{font-size:14px;font-weight:500;color:var(--ink);padding:9px 14px;border-radius:999px;margin-left:4px;transition:background .2s}
+.nlog:hover{background:rgba(12,13,16,.05)}
