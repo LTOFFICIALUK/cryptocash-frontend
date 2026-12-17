@@ -20,6 +20,9 @@
     };
     requestAnimationFrame(f);
   }
+  // ticker band moves with scroll
+  const tr = document.querySelector('.vb-track');
+  if (tr) { const on = () => { tr.style.transform = `translateX(${-(scrollY * .6) % (tr.scrollWidth / 2)}px)`; }; addEventListener('scroll', on, { passive: true }); on(); }
   // headline slides sideways with scroll
   const t = document.querySelector('.vb-slidetxt');
   if (t) { const on = () => { const r = t.getBoundingClientRect(); t.style.transform = `translateX(${(r.top - innerHeight) * .5}px)`; }; addEventListener('scroll', on, { passive: true }); on(); }

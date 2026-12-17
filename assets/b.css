@@ -48,3 +48,6 @@
 @media (max-width:760px){.vb-grid,.vb-fees{grid-template-columns:1fr}.vb-cell,.vb-fees>div{border-right:0;border-bottom:1px solid var(--line2)}.vb-list div{flex-direction:column;align-items:center;text-align:center}.vb-list em{text-align:center}.vb-meta span:last-child{display:none}.vb-meta{justify-content:center}}
 .vb-bandwrap{position:relative;z-index:2;overflow:hidden;padding:26px 0}
 .vb-band{margin:0 -40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vb-track{animation:none}
+.vb-slidetxt{width:max-content}
