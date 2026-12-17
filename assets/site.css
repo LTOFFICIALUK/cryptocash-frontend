@@ -403,3 +403,5 @@ h3{font-weight:400;font-size:26px;letter-spacing:-.01em}
 .tile .n{display:none}
 .sub,.a div,.tile p{text-wrap:pretty}
 .doc-body p,.doc-body li,.doc-body .note{max-width:68ch}
+.card,.card.tilt{--rx:0deg;--ry:0deg;transform:none;transition:none}
+.card .sheen{display:none}
